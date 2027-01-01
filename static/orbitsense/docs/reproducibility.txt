@@ -1,0 +1,11 @@
+Original measurement-release record
+
+This report belongs to the earlier measurement run. It was not rerun for the Flask transport change. See INTEGRATION_CHECKS.txt for this package's checks.
+
+Offline reproducibility check
+
+Command: python -m processing.preprocess
+Source crops: 15 saved GeoTIFFs with verified SHA256 checksums.
+Nominal and sensitivity feature values compared: 360.
+Outcome: Every compared value reproduced exactly.
+Generation timestamps can change between runs.

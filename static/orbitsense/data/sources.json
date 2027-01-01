@@ -1,0 +1,355 @@
+{
+  "sources": [
+    {
+      "id": "nasadem",
+      "name": "NASADEM HGT v001",
+      "agency": "NASA JPL / NASA LP DAAC",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
+      "doi": "https://doi.org/10.5067/MEaSURES/NASADEM/NASADEM_HGT.001",
+      "resolution_m": 30,
+      "resolution_note": "1 arc-second postings, about 30 m at the equator; longitude spacing decreases with latitude.",
+      "coverage": "Land between 60 degrees north and 56 degrees south. All thirteen selected Earth windows lie within this coverage.",
+      "access_url": "https://planetarycomputer.microsoft.com/dataset/nasadem",
+      "acquisition": "SRTM observations in February 2000; NASADEM reprocessing release v001.",
+      "credit": "NASA JPL, NASA LP DAAC and SRTM; public data distributed through Microsoft Planetary Computer.",
+      "limitations": "Radar-derived surface elevations can include vegetation and built structures. This release has no bare-ground land-cover gate; those contextual limitations are explicit."
+    },
+    {
+      "id": "lola-polar",
+      "name": "LRO LOLA adjusted south-polar DEM, 80 m",
+      "agency": "NASA GSFC / LRO LOLA",
+      "url": "https://pgda.gsfc.nasa.gov/products/90",
+      "resolution_m": 80,
+      "asset_url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
+      "coverage": "South-polar map of terrain near and south of 80 degrees south; selected reference and all variants are inside the raster.",
+      "credit": "Barker and colleagues, 2023; NASA GSFC Planetary Geodesy Data Archive; LRO LOLA.",
+      "replacement": "Used instead of the global 118 m LOLA DEM because this adjusted polar product is directly available as a cloud-optimized GeoTIFF and provides finer nominal sampling.",
+      "limitations": "80 m is grid spacing. Effective measurement support varies spatially; a fine posting is not a guarantee of 80 m independent information."
+    },
+    {
+      "id": "mola",
+      "name": "MGS MOLA global DEM, 463 m",
+      "agency": "NASA MGS / USGS Astrogeology",
+      "url": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "resolution_m": 463.09,
+      "asset_url": "https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif",
+      "coverage": "Global 128-pixel-per-degree Mars topography. The Jezero reference and all variants lie inside the raster.",
+      "credit": "NASA Mars Global Surveyor MOLA team and USGS Astrogeology Science Center.",
+      "access_note": "The original planetarymaps.usgs.gov file returned HTTP 403 in this build. The same named global DEM was read from the USGS asc-mars public S3 mirror.",
+      "limitations": "Grid cells between laser ground tracks are interpolated. Nominal 463 m spacing is not uniform independent measurement support. The analysis is regional and does not resolve local terrain hazards."
+    },
+    {
+      "id": "nasa-analogs",
+      "name": "NASA Planetary Analog Explorer",
+      "agency": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "resolution_m": null,
+      "credit": "NASA Science; image credits remain with their original contributors. No gallery images are redistributed.",
+      "role": "Independent context for documented scientific use of selected Earth regions, with analogy dimensions kept separate from terrain ranks."
+    }
+  ],
+  "crops": [
+    {
+      "id": "aden",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n31w108.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n31w107.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n32w108.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n32w107.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -107.22416906678352,
+        31.633302623307557,
+        -106.7158309332165,
+        32.06643834999489
+      ],
+      "retrieved_utc": "2026-11-15T04:33:32Z",
+      "sha256": "c5df69c9d389490b0a709e289ffbc090d7baa5bb08e1674dd835a350dd4b3f60",
+      "bytes": 1481571
+    },
+    {
+      "id": "amazon-control",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s04w061.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s04w060.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s03w061.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s03w060.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -60.41597656409468,
+        -3.4170414125815674,
+        -59.984023435905335,
+        -2.982935357276963
+      ],
+      "retrieved_utc": "2026-11-15T04:33:41Z",
+      "sha256": "003fa75caf4573a1c84f850d496041226c35e6c02ff5d82185c80889c12920dd",
+      "bytes": 1143740
+    },
+    {
+      "id": "atacama",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s25w071.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s25w070.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s24w071.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_s24w070.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -70.2163939646662,
+        -24.28668315331252,
+        -69.74360603533383,
+        -23.853129517336676
+      ],
+      "retrieved_utc": "2026-11-15T04:33:11Z",
+      "sha256": "6285e384ab79103abbe6966e40d8a8c387061938bb54fb55a3554aab804febf7",
+      "bytes": 2163488
+    },
+    {
+      "id": "cima",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n34w117.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n34w116.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n35w117.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n35w116.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -116.01424785635189,
+        34.98338572001075,
+        -115.48575214364811,
+        35.41632100743493
+      ],
+      "retrieved_utc": "2026-11-15T04:33:17Z",
+      "sha256": "8af98d1a5a7fe075cbfa27b209f17e0aef7117b5b4b56880448171737231fbdb",
+      "bytes": 2051939
+    },
+    {
+      "id": "death-valley",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n36w118.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n36w117.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -117.11776638594206,
+        36.03341231791325,
+        -116.58223361405797,
+        36.466283139662316
+      ],
+      "retrieved_utc": "2026-11-15T04:32:59Z",
+      "sha256": "318d36eb60024e0f0d7b26d3bcf675c1cfad2a4307f3046e6da2f8bd26330776",
+      "bytes": 2855975
+    },
+    {
+      "id": "himalaya-control",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n27e086.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n27e087.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n28e086.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n28e087.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        86.65558165764944,
+        27.75321188902907,
+        87.14441834235056,
+        28.186566009454335
+      ],
+      "retrieved_utc": "2026-11-15T04:33:37Z",
+      "sha256": "8fea82fa14e58aa8f5b476117aafe3595f9f3be3857215ec23e1e6efcecac9ca",
+      "bytes": 3593372
+    },
+    {
+      "id": "jezero",
+      "source_id": "mola",
+      "asset_urls": [
+        "https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif"
+      ],
+      "product": "MGS_MOLA_DEM_463m",
+      "native_resolution_m": 463.0935415503709,
+      "native_crs_wkt": "PROJCS[\"Equirectangular Mars\",GEOGCS[\"GCS_Mars\",DATUM[\"D_Mars\",SPHEROID[\"Mars_localRadius\",3396190,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "crop_bounds_native": [
+        4565512.941009249,
+        1069275.9958811915,
+        4616232.544866922,
+        1117304.0134081263
+      ],
+      "retrieved_utc": "2026-11-15T04:33:44Z",
+      "sha256": "4d8d8fdb21f0db4e99efe5180e5ae240d1198fe940ceba92485ee270c8e8465f",
+      "bytes": 16880
+    },
+    {
+      "id": "kansas-control",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n38w099.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -98.77595133329231,
+        38.28346970959167,
+        -98.2240486667077,
+        38.71620060544411
+      ],
+      "retrieved_utc": "2026-11-15T04:33:21Z",
+      "sha256": "d282a89912484a9608584bbe27ccb53da3b17fe8d873519bb1e4eb030bf45ef4",
+      "bytes": 1205220
+    },
+    {
+      "id": "kilauea",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n19w156.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -155.4988638932142,
+        19.23304706820443,
+        -155.0411361067858,
+        19.666804462186427
+      ],
+      "retrieved_utc": "2026-11-15T04:32:53Z",
+      "sha256": "1138b3eff10a804149e15be2faf655d9aaab9d16ca4ef270192aa1e5da6764fc",
+      "bytes": 1758806
+    },
+    {
+      "id": "mauna-kea",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n19w156.tif",
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n20w156.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -155.69939492985893,
+        19.603052979972162,
+        -155.24060507014107,
+        20.036795515716438
+      ],
+      "retrieved_utc": "2026-11-15T04:32:58Z",
+      "sha256": "4142a0041f64da2de496ef61de79a002cd441b0f3558efe26127497b3569befd",
+      "bytes": 2144008
+    },
+    {
+      "id": "pinacate",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n31w114.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        -113.7539482575092,
+        31.553300683429523,
+        -113.2460517424908,
+        31.98644107874725
+      ],
+      "retrieved_utc": "2026-11-15T04:33:03Z",
+      "sha256": "42a5ad15c25324703eee93ef79cd262e02a8cd7661f886d1f875afb262b3a819",
+      "bytes": 1756000
+    },
+    {
+      "id": "qaidam",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n38e093.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        93.0240486667077,
+        38.28346970959167,
+        93.5759513332923,
+        38.71620060544411
+      ],
+      "retrieved_utc": "2026-11-15T04:33:12Z",
+      "sha256": "ae7d4942488667777ac376849de71467b4746caa52cc3f3cdaf017c7d6579443",
+      "bytes": 1328320
+    },
+    {
+      "id": "shackleton",
+      "source_id": "lola-polar",
+      "asset_urls": [
+        "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF"
+      ],
+      "product": "LDEM_80S_80MPP_ADJ",
+      "native_resolution_m": 80.0,
+      "native_crs_wkt": "PROJCS[\"Moon (2015) - Sphere / Ocentric / South Polar\",GEOGCS[\"Moon (2015) - Sphere / Ocentric\",DATUM[\"Moon (2015) - Sphere\",SPHEROID[\"Moon (2015) - Sphere\",1737400,0]],PRIMEM[\"Reference Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "crop_bounds_native": [
+        -26110.862144087518,
+        -40205.17365005205,
+        41492.57152028939,
+        27398.260024101717
+      ],
+      "retrieved_utc": "2026-11-15T04:33:40Z",
+      "sha256": "af8b48c31e46a6b5ab2c1fb6f357b4d0e6bd5acbeab459386e7fc80781263e67",
+      "bytes": 2528002
+    },
+    {
+      "id": "tibesti",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n21e017.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        17.298311542371906,
+        21.113078403851464,
+        17.761688457628097,
+        21.546757575902255
+      ],
+      "retrieved_utc": "2026-11-15T04:33:16Z",
+      "sha256": "4b7e2c65de6555dcbc8b32fba9e77d8fa6cd3b8617916902800876a5d44f01a2",
+      "bytes": 2407601
+    },
+    {
+      "id": "wadi-rum",
+      "source_id": "nasadem",
+      "asset_urls": [
+        "https://nasademeuwest.blob.core.windows.net/nasadem-cog/v001/NASADEM_HGT_n29e035.tif"
+      ],
+      "product": "NASADEM_HGT.001",
+      "native_resolution": "1 arc-second; approximately 30 m at equator",
+      "acquisition": "2000-02-11 to 2000-02-22",
+      "crop_bounds_native": [
+        35.17183980229138,
+        29.333247942278277,
+        35.66816019770862,
+        29.76651523361184
+      ],
+      "retrieved_utc": "2026-11-15T04:33:08Z",
+      "sha256": "f1fda81349f5ff09f370f964e4f99e4b4a1471d9221bfb4da1d9d6d095d3e945",
+      "bytes": 2725098
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+OrbitSense Flask addition: verification results
+================================================
+
+12 Flask integration tests passed. 12 JavaScript scoring tests passed.
+The JavaScript/Python comparison covered 78 saved comparisons.
+
+Flask checks cover the rendered route, GET/HEAD and POST handling, template
+asset paths, support-page links, module-relative JSON paths, PNG previews,
+video range requests, source archive contents, data provenance, and native
+crop-pack checksums. All 15 source-raster hashes agree with the manifests.
+
+Browser checks passed for initial data loading, 13 markers, both planetary
+references, changed weights, zero-weight validation, control filtering,
+marker selection, CSV/JSON downloads, and the demonstration page. The browser
+reported a 25-second video duration. Previews loaded from local static assets.
+
+The measured features and scientific evaluation are reused unchanged from
+the measured release. The geospatial analysis was not recomputed for this
+Flask transport change.
+
+Tests used Flask 3.1.2 with an isolated minimal app and the exact route snippet.
+The complete portfolio and its ML dependencies were not executed.
+
+The files are prepared for https://www.arminnabaei.com/orbitsense.html.
+This URL is not yet reported as deployed or publicly verified. Publish on the
+existing Flask host and check all intended public links before submission.

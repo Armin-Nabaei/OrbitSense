@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-11-15T06:05:11.590105+00:00",
+  "flask_integration_tests": {
+    "passed": 12,
+    "failed": 0,
+    "flask_version": "3.1.2"
+  },
+  "javascript_scoring_tests": {
+    "passed": 12,
+    "failed": 0,
+    "numerical_parity": "78 saved target/candidate/weight comparisons agreed with an independent Python exponential-score calculation."
+  },
+  "browser_checks": {
+    "page_path": "/orbitsense.html",
+    "earth_windows_loaded": 13,
+    "map_markers": 13,
+    "reference_and_candidate_previews_loaded": true,
+    "both_reference_tabs": true,
+    "weight_changes_update_ranking": true,
+    "all_zero_weights_show_validation": true,
+    "comparison_filter_returns_ten_candidates": true,
+    "map_marker_updates_selected_site": true,
+    "csv_download_completed": true,
+    "json_download_completed": true,
+    "demo_duration_seconds": 25,
+    "demo_return_link": true
+  },
+  "data_integrity": {
+    "feature_bytes_unchanged": true,
+    "native_raster_hashes_verified": 15
+  },
+  "scope": "Integration was tested in an isolated Flask app using the supplied route. The full portfolio ML app was not started. The intended public domain has not been deployed by this package."
+}

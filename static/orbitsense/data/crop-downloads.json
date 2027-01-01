@@ -1,0 +1,49 @@
+{
+  "instructions": "Extract source.zip and both crop packs into the same folder. They populate orbitsense/reproduce/data/crops. Run the processing commands from orbitsense/reproduce.",
+  "packs": [
+    {
+      "file": "crops-1.zip",
+      "size_bytes": 13270353,
+      "sha256": "03eb74796fd3839dc7fcd53e5174fb82e5f47ef2d405557657a1e93191f3ac9f",
+      "files": [
+        "orbitsense/reproduce/data/crops/aden.json",
+        "orbitsense/reproduce/data/crops/aden.tif",
+        "orbitsense/reproduce/data/crops/amazon-control.json",
+        "orbitsense/reproduce/data/crops/amazon-control.tif",
+        "orbitsense/reproduce/data/crops/atacama.json",
+        "orbitsense/reproduce/data/crops/atacama.tif",
+        "orbitsense/reproduce/data/crops/cima.json",
+        "orbitsense/reproduce/data/crops/cima.tif",
+        "orbitsense/reproduce/data/crops/death-valley.json",
+        "orbitsense/reproduce/data/crops/death-valley.tif",
+        "orbitsense/reproduce/data/crops/himalaya-control.json",
+        "orbitsense/reproduce/data/crops/himalaya-control.tif",
+        "orbitsense/reproduce/data/crops/jezero.json",
+        "orbitsense/reproduce/data/crops/jezero.tif",
+        "orbitsense/reproduce/data/crops/kansas-control.json"
+      ]
+    },
+    {
+      "file": "crops-2.zip",
+      "size_bytes": 15796906,
+      "sha256": "fc8b0953eeee6a320950e2c2482996eeef350fedcac2b0dc5896d8b29435f110",
+      "files": [
+        "orbitsense/reproduce/data/crops/kansas-control.tif",
+        "orbitsense/reproduce/data/crops/kilauea.json",
+        "orbitsense/reproduce/data/crops/kilauea.tif",
+        "orbitsense/reproduce/data/crops/mauna-kea.json",
+        "orbitsense/reproduce/data/crops/mauna-kea.tif",
+        "orbitsense/reproduce/data/crops/pinacate.json",
+        "orbitsense/reproduce/data/crops/pinacate.tif",
+        "orbitsense/reproduce/data/crops/qaidam.json",
+        "orbitsense/reproduce/data/crops/qaidam.tif",
+        "orbitsense/reproduce/data/crops/shackleton.json",
+        "orbitsense/reproduce/data/crops/shackleton.tif",
+        "orbitsense/reproduce/data/crops/tibesti.json",
+        "orbitsense/reproduce/data/crops/tibesti.tif",
+        "orbitsense/reproduce/data/crops/wadi-rum.json",
+        "orbitsense/reproduce/data/crops/wadi-rum.tif"
+      ]
+    }
+  ]
+}

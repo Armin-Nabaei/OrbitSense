@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method and measured results | OrbitSense</title><link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#183141;font:17px/1.65 system-ui,sans-serif}
+header{background:#102b3b;color:#fff;padding:18px max(24px,calc((100% - 1060px)/2));display:flex;gap:30px;align-items:center}
+header a{color:#fff;text-decoration:none}header strong{font-size:22px}main{max-width:1060px;margin:42px auto;padding:0 24px 60px}
+h1{font-size:40px;line-height:1.15;letter-spacing:-1px}h2{margin-top:42px;font-size:25px}h3{margin-top:30px}a{color:#087b83}
+p{max-width:88ch}table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #d4ddd9;padding:13px;text-align:left;vertical-align:top}th{background:#dce9e7}
+.table-wrap{overflow:auto}code{background:#e0e9e5;padding:1px 5px;border-radius:3px;font-size:14px}.list-line{padding-left:18px;border-left:2px solid #a8bfba}
+video{width:100%;background:#102b3b;border-radius:8px;box-shadow:0 10px 35px #102b3b20}.links{display:flex;flex-wrap:wrap;gap:24px;margin:30px 0}
+.label{font-size:12px;letter-spacing:2px;color:#4a6b73;text-transform:uppercase}@media(max-width:600px){h1{font-size:30px}header{gap:16px;font-size:14px}}
+</style></head><body><header><a href="../../orbitsense.html"><strong>OrbitSense</strong></a><a href="../../orbitsense.html#explorer">Explorer</a><a href="methodology.html">Method and results</a><a href="submission.html">Submission</a></header><main><h1>OrbitSense terrain comparison method</h1>
+<p>OrbitSense compares measured regional terrain around two planetary references with a small catalogue of Earth locations. The app exposes the measurements, their provenance, the comparison scale, and the contribution of each descriptor. It supports an initial search for experimental field settings. Each geological, environmental, or operational interpretation carries its own evidence.</p>
+<h2>Reference areas and observations</h2>
+<p>The exact reference centres, body-specific coordinates, analysis footprints, elevation products, nominal posting sizes, and retrieval records are stored in <code>data/features.json</code> and <code>data/sources.json</code>. Downloaded crops preserve the actual observations used. Candidate windows follow the same declared physical size and analysis grid as their planetary reference.</p>
+<p>The nominal analysis uses a 25.6 km square and 800 m cells, giving a 32 by 32 grid. Each square is centred at the coordinates below in a local azimuthal equidistant projection with metre units. This metric definition is the authoritative footprint, especially near the lunar pole where a geographic bounding box crosses the longitude seam.</p>
+<div class="table-wrap"><table>
+<tr><th>Reference</th><th>Centre</th><th>Footprint interpretation</th><th>Observation</th></tr>
+<tr><td>Shackleton region</td><td>89.67 degrees south, 129.78 degrees east</td><td>Mixed crater, rim, and exterior terrain</td><td>Adjusted LRO LOLA south-polar DEM with 80 m postings</td></tr>
+<tr><td>Jezero western floor</td><td>18.4447 degrees north, 77.4508 degrees east</td><td>Western floor and adjacent regional relief</td><td>MGS MOLA global DEM with nominal 463.09 m postings</td></tr>
+</table></div>
+<p>All thirteen Earth windows use NASADEM HGT v001. They lie within its 60 degrees north to 56 degrees south coverage. NASADEM is a reprocessing of the February 2000 SRTM observations. In particular, the Kilauea terrain snapshot predates later volcanic changes.</p>
+<p>The adjusted polar LOLA product replaces the initially considered global 118 m grid. It supplies finer nominal sampling in the selected polar setting. The USGS public S3 copy of the MOLA product replaces an inaccessible planetarymaps download route. Both substitutions and exact asset URLs appear in the source records. The app uses no CTX, Landsat, Copernicus DEM, or WorldCover observations in this release.</p>
+<p>Each location uses a local metric grid. Earth processing uses Earth coordinates. Lunar and Martian processing uses the corresponding body radius and coordinate convention. Relative elevations are measured within each window, so different absolute vertical datums do not enter the similarity calculation. Elevation is aggregated to the common analysis cell before terrain derivatives are calculated. Interpolation does not establish finer observational support.</p>
+<p>The source metadata distinguishes nominal pixel spacing from effective support, missing cells, and filled or interpolated areas. Missing observations remain missing. A location with an incomplete core feature vector receives no score.</p>
+<h2>Descriptors</h2>
+<div class="table-wrap"><table>
+<tr><th>Descriptor</th><th>Units</th><th>Definition</th></tr>
+<tr><td>Slope</td><td>Degrees</td><td>Median slope derived from elevation gradients in metres on the common metric grid</td></tr>
+<tr><td>Roughness</td><td>Metres</td><td>Root mean square elevation residual after subtracting a fitted planar surface</td></tr>
+<tr><td>Relative relief</td><td>Metres</td><td>Difference between the 95th and 5th elevation percentiles</td></tr>
+</table></div>
+<p>These descriptors describe terrain at the declared grid and window scales. Roughness depends strongly on scale. Detrending reduces the effect of a uniform regional tilt on roughness, while slope retains that tilt as a separate measurement. Correlated descriptors can still influence a ranking together. The weight controls and relief-only baseline make that dependence visible.</p>
+<h2>Similarity</h2>
+<p>For feature j, candidate observation x, reference observation t, and positive tolerance tau, descriptor agreement is <code>exp(-abs(x - t) / tau)</code>. The app normalizes the three positive feature weights to sum to one and reports <code>100 * sum(weight * agreement)</code>.</p>
+<p>Every tolerance is recorded beside the reference measurements with its derivation. A tolerance states the scale of difference used by this demonstration. It requires scientific validation for a particular experimental purpose. The score is dimensionless agreement under this model. It is not a probability, an Earth-wide percentile, or a certification of suitability.</p>
+<p>For each descriptor, the recorded tolerance is the maximum of a declared floor and twice the robust spread over the nominal reference and seven reference perturbations. Robust spread is 1.4826 times the median absolute deviation. The floors are 1 degree for slope, 100 m for roughness, and 250 m for relief. These are design scales rather than calibrated measurement errors.</p>
+<div class="table-wrap"><table>
+<tr><th>Reference</th><th>Slope tolerance in degrees</th><th>Roughness tolerance in m</th><th>Relief tolerance in m</th></tr>
+<tr><td>Shackleton</td><td>2.77153081</td><td>100</td><td>250</td></tr>
+<tr><td>Jezero</td><td>1</td><td>100</td><td>250</td></tr>
+</table></div>
+<p>All three core descriptors must be finite, and all tolerances must be positive. The all-zero weight setting cannot define a comparison and prompts the user to restore a positive weight. Changing weights changes the contribution of existing observations. It does not generate new measurements.</p>
+<h2>Evaluation</h2>
+<p><code>processing/evaluation.py</code> reproduces the browser score in Python. It records the nominal ranking, a relative-relief-only baseline, and sensitivity to feature weights, window sizes, and analysis resolutions represented in the saved observations.</p>
+<p>The weight experiment uses 200 deterministic Dirichlet(1,1,1) draws. It reports top-three acceptance, rank quantiles, top-three overlap, and Spearman correlation. These shares describe chosen perturbations. They are not statistical confidence intervals. Resolution and window diagnostics retain the nominal reference tolerances to isolate changes in observed features.</p>
+<p>The seven measured perturbations use 19.2 km and 32.0 km windows at 800 m, a 25.6 km window at 1600 m, and nominal-size windows shifted 3.2 km east, west, north, and south. Reference and candidate windows receive the same perturbation. Every recorded perturbation passed the usable-elevation threshold. There is no product-swap or finer-grid sensitivity experiment in this release.</p>
+<p>Comparison sites are labelled explicitly. Their measured results are retained even when they score highly. The diagnostic fraction of candidate-comparison pairs ordered as expected describes this selected catalogue. The catalogue does not supply independently verified binary truth labels for these exact planetary references, so the diagnostic does not establish general classifier accuracy.</p>
+<h2>Scientific interpretation</h2>
+<p>Published analog relationships are property-specific. NASA documents Death Valley terrain for Mars exploration activities, volcanic landscapes in Hawaiʻi for lunar field research, Atacama soils for biosignature investigations, and Lake Salda sediments in relation to Jezero. These documented relationships do not guarantee that an arbitrary local window reproduces the regional topography of the selected Shackleton or Jezero reference.</p>
+<p>The source for these contextual examples is NASA&#x27;s <a href="https://science.nasa.gov/solar-system/analog-explorer/" rel="noopener">Planetary Analog Explorer</a>. NASA also describes the <a href="https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/" rel="noopener">Haughton crater setting</a> and <a href="https://science.nasa.gov/missions/artemis/nasas-artemis-ii-crew-uses-iceland-terrain-for-lunar-training/" rel="noopener">lunar geology training in Iceland</a>. Only sources corresponding to locations actually included should appear as candidate-specific evidence.</p>
+<p>Terrain measurements cannot establish mineral composition, subsurface ice, habitat suitability, radiation shielding, geotechnical conditions, or operational safety. Gravity, atmosphere, illumination, weathering, and biological activity differ across bodies. Evidence cards identify the experimental activity that the measured geometry could help study and the observations still required for a stronger recommendation.</p>
+<h2>Scope relative to the revised design</h2>
+<p>This working release implements the current request for a transparent, reproducible terrain comparison with measured sensitivity variants. The larger plan_2 design additionally proposes a systematic Earth catalogue, named-unit child-window retrieval, reference-derived background percentiles, cross-scale admission, and an independently labelled benchmark. Those research components require separate implementation and validation before their claims can enter the results.</p>
+<h1>OrbitSense measured evaluation</h1>
+<p>Small, handpicked demonstration catalogue. Measurements are real. Rankings describe declared terrain descriptors at the analysed scale. No discovery, safety, habitability, or broad predictive-accuracy claim is made.</p>
+<p>Results below are generated by processing/evaluation.py from saved observations. The nominal model uses equal weights for slope, detrended roughness, and relative relief.</p>
+<h2>Shackleton region</h2>
+<div class="table-wrap"><table>
+<tr><th>Rank</th><th>Site</th><th>Role</th><th>Score</th></tr>
+<tr><td>1</td><td>Himalaya Relief Control</td><td>comparison</td><td>15.87</td></tr>
+<tr><td>2</td><td>Mauna Kea</td><td>candidate</td><td>1.73</td></tr>
+<tr><td>3</td><td>Death Valley</td><td>candidate</td><td>0.26</td></tr>
+<tr><td>4</td><td>Wadi Rum</td><td>candidate</td><td>0.18</td></tr>
+<tr><td>5</td><td>Atacama Yungay</td><td>candidate</td><td>0.15</td></tr>
+<tr><td>6</td><td>Tibesti Volcanic Terrain</td><td>candidate</td><td>0.14</td></tr>
+<tr><td>7</td><td>Kilauea</td><td>candidate</td><td>0.14</td></tr>
+<tr><td>8</td><td>Cima Volcanic Field</td><td>candidate</td><td>0.13</td></tr>
+<tr><td>9</td><td>El Pinacate</td><td>candidate</td><td>0.11</td></tr>
+<tr><td>10</td><td>Amazon Surface Control</td><td>comparison</td><td>0.06</td></tr>
+<tr><td>11</td><td>Aden Crater Region</td><td>candidate</td><td>0.06</td></tr>
+<tr><td>12</td><td>Kansas Plains Control</td><td>comparison</td><td>0.05</td></tr>
+<tr><td>13</td><td>Qaidam Basin</td><td>candidate</td><td>0.05</td></tr>
+</table></div>
+<p>The relief-only baseline and the full ranking share 3 of the top 3 sites. Their Spearman rank correlation is 0.819.</p>
+<p>Across 200 deterministic weight draws, the mean top-three overlap is 1.000 and median Spearman correlation is 1.000. These are sensitivity diagnostics.</p>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>Window km</th><th>Cell m</th><th>Top-three overlap</th><th>Spearman rho</th></tr>
+<tr><td>window-small</td><td>19.2</td><td>800</td><td>2/3</td><td>0.890</td></tr>
+<tr><td>window-large</td><td>32.0</td><td>800</td><td>3/3</td><td>0.978</td></tr>
+<tr><td>resolution-coarse</td><td>25.6</td><td>1600</td><td>3/3</td><td>0.879</td></tr>
+<tr><td>shift-east</td><td>25.6</td><td>800</td><td>3/3</td><td>0.978</td></tr>
+<tr><td>shift-west</td><td>25.6</td><td>800</td><td>3/3</td><td>0.995</td></tr>
+<tr><td>shift-north</td><td>25.6</td><td>800</td><td>3/3</td><td>0.978</td></tr>
+<tr><td>shift-south</td><td>25.6</td><td>800</td><td>3/3</td><td>0.995</td></tr>
+</table></div>
+<p>Descriptive separation of a handpicked candidate group from labelled comparison sites. The groups are not independently validated binary terrain-analog labels, so this fraction is not a general accuracy estimate.</p>
+<p>Candidate-comparison pairs evaluated: 30. Fraction with the candidate above the comparison, counting ties as one half: 0.567.</p>
+<h3>Documented analog context checks</h3>
+<p>Published analog relationships refer to their documented dimension and planetary body. These exact regional reference windows have a separate measured terrain result.</p>
+<div class="table-wrap"><table>
+<tr><th>Site</th><th>Documented dimension</th><th>Terrain rank</th><th>Terrain score</th></tr>
+<tr><td><a href="https://science.nasa.gov/solar-system/analog-explorer/" rel="noopener">Kilauea</a></td><td>geology</td><td>7</td><td>0.14</td></tr>
+</table></div>
+<p>Kilauea scores 0.14, compared with Kansas Plains Control at 0.05. The measured score difference is 0.08 points.</p>
+<p>Kilauea scores 0.14, compared with Himalaya Relief Control at 15.87. The measured score difference is -15.73 points.</p>
+<p>Kilauea scores 0.14, compared with Amazon Surface Control at 0.06. The measured score difference is 0.08 points.</p>
+<h2>Jezero western floor</h2>
+<div class="table-wrap"><table>
+<tr><th>Rank</th><th>Site</th><th>Role</th><th>Score</th></tr>
+<tr><td>1</td><td>Cima Volcanic Field</td><td>candidate</td><td>63.78</td></tr>
+<tr><td>2</td><td>El Pinacate</td><td>candidate</td><td>52.59</td></tr>
+<tr><td>3</td><td>Atacama Yungay</td><td>candidate</td><td>46.59</td></tr>
+<tr><td>4</td><td>Wadi Rum</td><td>candidate</td><td>42.17</td></tr>
+<tr><td>5</td><td>Tibesti Volcanic Terrain</td><td>candidate</td><td>37.70</td></tr>
+<tr><td>6</td><td>Kilauea</td><td>candidate</td><td>37.25</td></tr>
+<tr><td>7</td><td>Aden Crater Region</td><td>candidate</td><td>26.33</td></tr>
+<tr><td>8</td><td>Amazon Surface Control</td><td>comparison</td><td>25.86</td></tr>
+<tr><td>9</td><td>Qaidam Basin</td><td>candidate</td><td>22.10</td></tr>
+<tr><td>10</td><td>Kansas Plains Control</td><td>comparison</td><td>21.60</td></tr>
+<tr><td>11</td><td>Death Valley</td><td>candidate</td><td>7.56</td></tr>
+<tr><td>12</td><td>Himalaya Relief Control</td><td>comparison</td><td>0.54</td></tr>
+<tr><td>13</td><td>Mauna Kea</td><td>candidate</td><td>0.38</td></tr>
+</table></div>
+<p>The relief-only baseline and the full ranking share 3 of the top 3 sites. Their Spearman rank correlation is 0.929.</p>
+<p>Across 200 deterministic weight draws, the mean top-three overlap is 0.900 and median Spearman correlation is 0.984. These are sensitivity diagnostics.</p>
+<div class="table-wrap"><table>
+<tr><th>Variant</th><th>Window km</th><th>Cell m</th><th>Top-three overlap</th><th>Spearman rho</th></tr>
+<tr><td>window-small</td><td>19.2</td><td>800</td><td>2/3</td><td>0.813</td></tr>
+<tr><td>window-large</td><td>32.0</td><td>800</td><td>3/3</td><td>0.973</td></tr>
+<tr><td>resolution-coarse</td><td>25.6</td><td>1600</td><td>2/3</td><td>0.973</td></tr>
+<tr><td>shift-east</td><td>25.6</td><td>800</td><td>3/3</td><td>0.989</td></tr>
+<tr><td>shift-west</td><td>25.6</td><td>800</td><td>3/3</td><td>0.995</td></tr>
+<tr><td>shift-north</td><td>25.6</td><td>800</td><td>3/3</td><td>1.000</td></tr>
+<tr><td>shift-south</td><td>25.6</td><td>800</td><td>2/3</td><td>0.962</td></tr>
+</table></div>
+<p>Descriptive separation of a handpicked candidate group from labelled comparison sites. The groups are not independently validated binary terrain-analog labels, so this fraction is not a general accuracy estimate.</p>
+<p>Candidate-comparison pairs evaluated: 30. Fraction with the candidate above the comparison, counting ties as one half: 0.800.</p>
+<h3>Documented analog context checks</h3>
+<p>Published analog relationships refer to their documented dimension and planetary body. These exact regional reference windows have a separate measured terrain result.</p>
+<div class="table-wrap"><table>
+<tr><th>Site</th><th>Documented dimension</th><th>Terrain rank</th><th>Terrain score</th></tr>
+<tr><td><a href="https://science.nasa.gov/solar-system/analog-explorer/" rel="noopener">Death Valley</a></td><td>terrain</td><td>11</td><td>7.56</td></tr>
+<tr><td><a href="https://science.nasa.gov/solar-system/analog-explorer/" rel="noopener">Atacama Yungay</a></td><td>process</td><td>3</td><td>46.59</td></tr>
+</table></div>
+<p>Death Valley scores 7.56, compared with Kansas Plains Control at 21.60. The measured score difference is -14.03 points.</p>
+<p>Death Valley scores 7.56, compared with Himalaya Relief Control at 0.54. The measured score difference is 7.02 points.</p>
+<p>Death Valley scores 7.56, compared with Amazon Surface Control at 25.86. The measured score difference is -18.29 points.</p>
+<p>Atacama Yungay scores 46.59, compared with Kansas Plains Control at 21.60. The measured score difference is 25.00 points.</p>
+<p>Atacama Yungay scores 46.59, compared with Himalaya Relief Control at 0.54. The measured score difference is 46.05 points.</p>
+<p>Atacama Yungay scores 46.59, compared with Amazon Surface Control at 25.86. The measured score difference is 20.73 points.</p>
+<h2>Limits of this check</h2>
+<p>The catalogue was selected for a small demonstration. Existing analog documentation often concerns a different property or scale from these exact planetary reference windows. A comparison site can rank highly on terrain despite being unsuitable for another purpose. Such a result is retained. No formal classifier performance, statistical significance, or proof of novelty follows from this catalogue.</p>
+<p>Nominal tolerances are kept fixed in the resolution and window-size diagnostic. This isolates the change in measured features. It does not implement the complete multi-scale site-to-landscape admission design proposed in plan_2.</p><div class="links"><a href="data/features.json">All measured features</a><a href="data/evaluation.json">Evaluation JSON</a><a href="source.zip">Reproducible source project</a></div></main></body></html>

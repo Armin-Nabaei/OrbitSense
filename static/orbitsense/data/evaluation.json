@@ -1,0 +1,2030 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-15T04:41:51.012438+00:00",
+  "source": "data/features.json",
+  "scope": "Small, handpicked demonstration catalogue. Measurements are real. Rankings describe declared terrain descriptors at the analysed scale. No discovery, safety, habitability, or broad predictive-accuracy claim is made.",
+  "method": "100 * sum(normalized weights * exp(-abs(candidate-reference)/reference tolerance))",
+  "default_weights": {
+    "slope_deg": 0.3333333333333333,
+    "roughness_m": 0.3333333333333333,
+    "relief_m": 0.3333333333333333
+  },
+  "rank_acceptability_note": "Shares describe chosen weight perturbations, not statistical confidence intervals.",
+  "targets": [
+    {
+      "target_id": "shackleton",
+      "target_name": "Shackleton region",
+      "nominal_ranking": [
+        {
+          "id": "himalaya-control",
+          "name": "Himalaya Relief Control",
+          "type": "comparison",
+          "score": 15.867897640903042
+        },
+        {
+          "id": "mauna-kea",
+          "name": "Mauna Kea",
+          "type": "candidate",
+          "score": 1.73180227770443
+        },
+        {
+          "id": "death-valley",
+          "name": "Death Valley",
+          "type": "candidate",
+          "score": 0.2557911198569238
+        },
+        {
+          "id": "wadi-rum",
+          "name": "Wadi Rum",
+          "type": "candidate",
+          "score": 0.17608366607357614
+        },
+        {
+          "id": "atacama",
+          "name": "Atacama Yungay",
+          "type": "candidate",
+          "score": 0.15192275460754184
+        },
+        {
+          "id": "tibesti",
+          "name": "Tibesti Volcanic Terrain",
+          "type": "candidate",
+          "score": 0.14153428018976155
+        },
+        {
+          "id": "kilauea",
+          "name": "Kilauea",
+          "type": "candidate",
+          "score": 0.13802020835706508
+        },
+        {
+          "id": "cima",
+          "name": "Cima Volcanic Field",
+          "type": "candidate",
+          "score": 0.12544442283777224
+        },
+        {
+          "id": "pinacate",
+          "name": "El Pinacate",
+          "type": "candidate",
+          "score": 0.10997427461086481
+        },
+        {
+          "id": "amazon-control",
+          "name": "Amazon Surface Control",
+          "type": "comparison",
+          "score": 0.05845266548450118
+        },
+        {
+          "id": "aden",
+          "name": "Aden Crater Region",
+          "type": "candidate",
+          "score": 0.05508324166602961
+        },
+        {
+          "id": "kansas-control",
+          "name": "Kansas Plains Control",
+          "type": "comparison",
+          "score": 0.05368373025901493
+        },
+        {
+          "id": "qaidam",
+          "name": "Qaidam Basin",
+          "type": "candidate",
+          "score": 0.05247318839823158
+        }
+      ],
+      "baseline": {
+        "name": "Relative relief only",
+        "ranking": [
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "type": "comparison",
+            "score": 0.19439801847221508
+          },
+          {
+            "id": "mauna-kea",
+            "name": "Mauna Kea",
+            "type": "candidate",
+            "score": 0.07222132419479399
+          },
+          {
+            "id": "death-valley",
+            "name": "Death Valley",
+            "type": "candidate",
+            "score": 0.0031047527032580157
+          },
+          {
+            "id": "kilauea",
+            "name": "Kilauea",
+            "type": "candidate",
+            "score": 0.0016433979497205474
+          },
+          {
+            "id": "cima",
+            "name": "Cima Volcanic Field",
+            "type": "candidate",
+            "score": 0.00027027468329559755
+          },
+          {
+            "id": "pinacate",
+            "name": "El Pinacate",
+            "type": "candidate",
+            "score": 0.00016866796773481237
+          },
+          {
+            "id": "atacama",
+            "name": "Atacama Yungay",
+            "type": "candidate",
+            "score": 0.00012151702516664223
+          },
+          {
+            "id": "wadi-rum",
+            "name": "Wadi Rum",
+            "type": "candidate",
+            "score": 0.00010668960716696919
+          },
+          {
+            "id": "tibesti",
+            "name": "Tibesti Volcanic Terrain",
+            "type": "candidate",
+            "score": 8.36417089693378e-05
+          },
+          {
+            "id": "aden",
+            "name": "Aden Crater Region",
+            "type": "candidate",
+            "score": 2.5749658847787427e-05
+          },
+          {
+            "id": "qaidam",
+            "name": "Qaidam Basin",
+            "type": "candidate",
+            "score": 2.0762147842187984e-05
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "type": "comparison",
+            "score": 2.045185357595612e-05
+          },
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "type": "comparison",
+            "score": 1.922763641043054e-05
+          }
+        ],
+        "comparison": {
+          "shared_candidates": 13,
+          "top_k": 3,
+          "top_k_overlap_count": 3,
+          "top_k_overlap_fraction": 1.0,
+          "spearman_rho": 0.8186813186813187
+        }
+      },
+      "weight_sensitivity": {
+        "draws": 200,
+        "seed": 20261114,
+        "distribution": "Dirichlet(1,1,1)",
+        "top_k": 3,
+        "median_spearman_rho": 1.0,
+        "minimum_spearman_rho": 0.8681318681318682,
+        "mean_top_k_overlap_fraction": 1.0,
+        "candidate_rank_acceptability": [
+          {
+            "id": "death-valley",
+            "name": "Death Valley",
+            "top_k_fraction": 1.0,
+            "rank_p05": 3.0,
+            "rank_median": 3.0,
+            "rank_p95": 3.0
+          },
+          {
+            "id": "kilauea",
+            "name": "Kilauea",
+            "top_k_fraction": 0.0,
+            "rank_p05": 5.0,
+            "rank_median": 7.0,
+            "rank_p95": 7.0
+          },
+          {
+            "id": "mauna-kea",
+            "name": "Mauna Kea",
+            "top_k_fraction": 1.0,
+            "rank_p05": 2.0,
+            "rank_median": 2.0,
+            "rank_p95": 2.0
+          },
+          {
+            "id": "atacama",
+            "name": "Atacama Yungay",
+            "top_k_fraction": 0.0,
+            "rank_p05": 5.0,
+            "rank_median": 5.0,
+            "rank_p95": 6.0
+          },
+          {
+            "id": "cima",
+            "name": "Cima Volcanic Field",
+            "top_k_fraction": 0.0,
+            "rank_p05": 8.0,
+            "rank_median": 8.0,
+            "rank_p95": 8.0
+          },
+          {
+            "id": "pinacate",
+            "name": "El Pinacate",
+            "top_k_fraction": 0.0,
+            "rank_p05": 9.0,
+            "rank_median": 9.0,
+            "rank_p95": 9.0
+          },
+          {
+            "id": "wadi-rum",
+            "name": "Wadi Rum",
+            "top_k_fraction": 0.0,
+            "rank_p05": 4.0,
+            "rank_median": 4.0,
+            "rank_p95": 4.0
+          },
+          {
+            "id": "qaidam",
+            "name": "Qaidam Basin",
+            "top_k_fraction": 0.0,
+            "rank_p05": 13.0,
+            "rank_median": 13.0,
+            "rank_p95": 13.0
+          },
+          {
+            "id": "tibesti",
+            "name": "Tibesti Volcanic Terrain",
+            "top_k_fraction": 0.0,
+            "rank_p05": 6.0,
+            "rank_median": 6.0,
+            "rank_p95": 7.0
+          },
+          {
+            "id": "aden",
+            "name": "Aden Crater Region",
+            "top_k_fraction": 0.0,
+            "rank_p05": 11.0,
+            "rank_median": 11.0,
+            "rank_p95": 11.0
+          },
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "top_k_fraction": 0.0,
+            "rank_p05": 12.0,
+            "rank_median": 12.0,
+            "rank_p95": 12.0
+          },
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "top_k_fraction": 1.0,
+            "rank_p05": 1.0,
+            "rank_median": 1.0,
+            "rank_p95": 1.0
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "top_k_fraction": 0.0,
+            "rank_p05": 10.0,
+            "rank_median": 10.0,
+            "rank_p95": 10.0
+          }
+        ]
+      },
+      "variant_sensitivity": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 2,
+            "top_k_overlap_fraction": 0.6666666666666666,
+            "spearman_rho": 0.8901098901098901
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.46938209002013603
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.06698255973853075
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.0030244307929293795
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.0025592302095070337
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.002301429829957735
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.0021870773491560747
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.0020091289635387425
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.0020034415934878595
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.0016770731259671187
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.0008443825362985873
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.0008227135884489143
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.0007621880483326479
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.000743694358406607
+            }
+          ]
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.978021978021978
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 19.040939140352386
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 6.734685952360175
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 2.7120934984363148
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 1.1087273234059698
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 1.0637113151467323
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 1.031201292988026
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.9454974493075909
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.9001335930831472
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.592976271714259
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.3996243750974199
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.38441396750146034
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.3769714779926829
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.37594959657998717
+            }
+          ]
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.8791208791208791
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 1.3614428922169157
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.9842446887564009
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.11803385065218912
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.060916981566325176
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.05588841955516781
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.05408024711242005
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.05306255327509219
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.049841288490687634
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.042814657077146545
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.024358732379331772
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.023962168894605132
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.023432116550100943
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.0233817193881664
+            }
+          ]
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.978021978021978
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 10.710945087574737
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 1.5997275596891605
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.2542493569254371
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.20483538265321724
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.15578453211948798
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.1524896761917003
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.14176870683175716
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.13769415280626626
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.1164580981533503
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.06391689333920418
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.060744887491602666
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.05897921064908854
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.05883748938222008
+            }
+          ]
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.9945054945054945
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 22.59046230177917
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 1.8343900058838718
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.29255515655784875
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.18337593803491128
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.1788170713576157
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.1764977402236902
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.15711602302775748
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.14090681734123092
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.12307457986448483
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.06592711128451723
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.06566501414102953
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.060593077873418714
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.058558829964947524
+            }
+          ]
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.978021978021978
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 18.08600220839282
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 3.195080073796742
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.47920576920268887
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.32980160253373164
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.3006044730398852
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.29248852167317946
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.2864386441699684
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.23785706316070565
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.21134973319968728
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.11383217024058234
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.10888502453964852
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.1055600779044635
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.10191528856467538
+            }
+          ]
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.9945054945054945
+          },
+          "ranking": [
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 16.44484211191074
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 1.3842773835860216
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 0.266900320636634
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 0.16883925753166376
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 0.15951999443581583
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 0.13856611311103195
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 0.1379630257647495
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 0.13328266821743928
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 0.10869254997143017
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 0.05970787596683055
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 0.056527933334410405
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 0.05611040448012088
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 0.05513126815934959
+            }
+          ]
+        }
+      ],
+      "comparison_diagnostic": {
+        "search_candidate_count": 10,
+        "comparison_count": 3,
+        "pair_count": 30,
+        "candidate_above_comparison_fraction": 0.5666666666666667,
+        "interpretation": "Descriptive separation of a handpicked candidate group from labelled comparison sites. The groups are not independently validated binary terrain-analog labels, so this fraction is not a general accuracy estimate.",
+        "comparison_sites": [
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "score": 0.05368373025901493,
+            "expected_difference": "Low slope and relief relative to crater walls."
+          },
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "score": 15.867897640903042,
+            "expected_difference": "Strong relief and slopes relative to the Jezero floor setting."
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "score": 0.05845266548450118,
+            "expected_difference": "Forested surface context despite possible coarse-terrain similarity."
+          }
+        ]
+      },
+      "documented_analog_checks": [
+        {
+          "id": "kilauea",
+          "name": "Kilauea",
+          "rank": 7,
+          "score": 0.13802020835706508,
+          "documented_dimension": "geology",
+          "source_url": "https://science.nasa.gov/solar-system/analog-explorer/",
+          "comparison_scores": [
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "score": 0.05368373025901493,
+              "score_difference": 0.08433647809805014
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "score": 15.867897640903042,
+              "score_difference": -15.729877432545976
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "score": 0.05845266548450118,
+              "score_difference": 0.0795675428725639
+            }
+          ],
+          "interpretation": "The published analogy concerns the stated dimension and planetary body. Its measured score against this exact regional reference is a separate observation."
+        }
+      ]
+    },
+    {
+      "target_id": "jezero",
+      "target_name": "Jezero western floor",
+      "nominal_ranking": [
+        {
+          "id": "cima",
+          "name": "Cima Volcanic Field",
+          "type": "candidate",
+          "score": 63.78035066815566
+        },
+        {
+          "id": "pinacate",
+          "name": "El Pinacate",
+          "type": "candidate",
+          "score": 52.593497894259876
+        },
+        {
+          "id": "atacama",
+          "name": "Atacama Yungay",
+          "type": "candidate",
+          "score": 46.59078988853281
+        },
+        {
+          "id": "wadi-rum",
+          "name": "Wadi Rum",
+          "type": "candidate",
+          "score": 42.17072102388056
+        },
+        {
+          "id": "tibesti",
+          "name": "Tibesti Volcanic Terrain",
+          "type": "candidate",
+          "score": 37.70441607870044
+        },
+        {
+          "id": "kilauea",
+          "name": "Kilauea",
+          "type": "candidate",
+          "score": 37.2467001802176
+        },
+        {
+          "id": "aden",
+          "name": "Aden Crater Region",
+          "type": "candidate",
+          "score": 26.32581038845822
+        },
+        {
+          "id": "amazon-control",
+          "name": "Amazon Surface Control",
+          "type": "comparison",
+          "score": 25.85762980945953
+        },
+        {
+          "id": "qaidam",
+          "name": "Qaidam Basin",
+          "type": "candidate",
+          "score": 22.102920627480344
+        },
+        {
+          "id": "kansas-control",
+          "name": "Kansas Plains Control",
+          "type": "comparison",
+          "score": 21.59549142511463
+        },
+        {
+          "id": "death-valley",
+          "name": "Death Valley",
+          "type": "candidate",
+          "score": 7.563534104542413
+        },
+        {
+          "id": "himalaya-control",
+          "name": "Himalaya Relief Control",
+          "type": "comparison",
+          "score": 0.5402141835765986
+        },
+        {
+          "id": "mauna-kea",
+          "name": "Mauna Kea",
+          "type": "candidate",
+          "score": 0.38157562552790203
+        }
+      ],
+      "baseline": {
+        "name": "Relative relief only",
+        "ranking": [
+          {
+            "id": "cima",
+            "name": "Cima Volcanic Field",
+            "type": "candidate",
+            "score": 68.59894190092312
+          },
+          {
+            "id": "pinacate",
+            "name": "El Pinacate",
+            "type": "candidate",
+            "score": 42.80994423193036
+          },
+          {
+            "id": "atacama",
+            "name": "Atacama Yungay",
+            "type": "candidate",
+            "score": 30.84247199084691
+          },
+          {
+            "id": "wadi-rum",
+            "name": "Wadi Rum",
+            "type": "candidate",
+            "score": 27.07909625214402
+          },
+          {
+            "id": "kilauea",
+            "name": "Kilauea",
+            "type": "candidate",
+            "score": 23.97425990937294
+          },
+          {
+            "id": "tibesti",
+            "name": "Tibesti Volcanic Terrain",
+            "type": "candidate",
+            "score": 21.229264480558864
+          },
+          {
+            "id": "death-valley",
+            "name": "Death Valley",
+            "type": "candidate",
+            "score": 12.689979958721606
+          },
+          {
+            "id": "aden",
+            "name": "Aden Crater Region",
+            "type": "candidate",
+            "score": 6.535570885624015
+          },
+          {
+            "id": "qaidam",
+            "name": "Qaidam Basin",
+            "type": "candidate",
+            "score": 5.269681037816348
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "type": "comparison",
+            "score": 5.190924647902655
+          },
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "type": "comparison",
+            "score": 4.88020371322985
+          },
+          {
+            "id": "mauna-kea",
+            "name": "Mauna Kea",
+            "type": "candidate",
+            "score": 0.5455348544269848
+          },
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "type": "comparison",
+            "score": 0.2026731027958614
+          }
+        ],
+        "comparison": {
+          "shared_candidates": 13,
+          "top_k": 3,
+          "top_k_overlap_count": 3,
+          "top_k_overlap_fraction": 1.0,
+          "spearman_rho": 0.9285714285714286
+        }
+      },
+      "weight_sensitivity": {
+        "draws": 200,
+        "seed": 20261114,
+        "distribution": "Dirichlet(1,1,1)",
+        "top_k": 3,
+        "median_spearman_rho": 0.9835164835164835,
+        "minimum_spearman_rho": 0.41208791208791207,
+        "mean_top_k_overlap_fraction": 0.9,
+        "candidate_rank_acceptability": [
+          {
+            "id": "death-valley",
+            "name": "Death Valley",
+            "top_k_fraction": 0.0,
+            "rank_p05": 9.0,
+            "rank_median": 11.0,
+            "rank_p95": 11.0
+          },
+          {
+            "id": "kilauea",
+            "name": "Kilauea",
+            "top_k_fraction": 0.0,
+            "rank_p05": 4.0,
+            "rank_median": 6.0,
+            "rank_p95": 6.049999999999983
+          },
+          {
+            "id": "mauna-kea",
+            "name": "Mauna Kea",
+            "top_k_fraction": 0.0,
+            "rank_p05": 12.0,
+            "rank_median": 13.0,
+            "rank_p95": 13.0
+          },
+          {
+            "id": "atacama",
+            "name": "Atacama Yungay",
+            "top_k_fraction": 0.86,
+            "rank_p05": 2.0,
+            "rank_median": 3.0,
+            "rank_p95": 8.0
+          },
+          {
+            "id": "cima",
+            "name": "Cima Volcanic Field",
+            "top_k_fraction": 0.99,
+            "rank_p05": 1.0,
+            "rank_median": 1.0,
+            "rank_p95": 2.0
+          },
+          {
+            "id": "pinacate",
+            "name": "El Pinacate",
+            "top_k_fraction": 0.85,
+            "rank_p05": 1.0,
+            "rank_median": 2.0,
+            "rank_p95": 4.0
+          },
+          {
+            "id": "wadi-rum",
+            "name": "Wadi Rum",
+            "top_k_fraction": 0.15,
+            "rank_p05": 3.0,
+            "rank_median": 4.0,
+            "rank_p95": 10.0
+          },
+          {
+            "id": "qaidam",
+            "name": "Qaidam Basin",
+            "top_k_fraction": 0.0,
+            "rank_p05": 6.950000000000001,
+            "rank_median": 9.0,
+            "rank_p95": 10.0
+          },
+          {
+            "id": "tibesti",
+            "name": "Tibesti Volcanic Terrain",
+            "top_k_fraction": 0.0,
+            "rank_p05": 5.0,
+            "rank_median": 5.0,
+            "rank_p95": 8.049999999999983
+          },
+          {
+            "id": "aden",
+            "name": "Aden Crater Region",
+            "top_k_fraction": 0.01,
+            "rank_p05": 4.0,
+            "rank_median": 7.0,
+            "rank_p95": 8.0
+          },
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "top_k_fraction": 0.0,
+            "rank_p05": 5.0,
+            "rank_median": 10.0,
+            "rank_p95": 11.0
+          },
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "top_k_fraction": 0.0,
+            "rank_p05": 12.0,
+            "rank_median": 12.0,
+            "rank_p95": 13.0
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "top_k_fraction": 0.14,
+            "rank_p05": 3.0,
+            "rank_median": 8.0,
+            "rank_p95": 8.0
+          }
+        ]
+      },
+      "variant_sensitivity": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 2,
+            "top_k_overlap_fraction": 0.6666666666666666,
+            "spearman_rho": 0.8131868131868132
+          },
+          "ranking": [
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 60.60639124463402
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 56.6459873503042
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 51.265754634581754
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 48.761961837132034
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 44.53587032988842
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 41.47236800185905
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 39.04252963081194
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 31.50922317544505
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 29.77717484882618
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 24.57824974740608
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 24.563028442773355
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.6310182918612738
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.2788495046754978
+            }
+          ]
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.9725274725274725
+          },
+          "ranking": [
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 72.9325778707888
+            },
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 61.20243940757158
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 51.09652937722993
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 43.42446069672262
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 40.705525948225386
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 23.99974446692912
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 23.168301619670302
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 22.5937136064097
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 21.53379912893438
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 20.182584195777526
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 3.207918904150384
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.7146116631486393
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.3409458764623538
+            }
+          ]
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 2,
+            "top_k_overlap_fraction": 0.6666666666666666,
+            "spearman_rho": 0.9725274725274725
+          },
+          "ranking": [
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 63.53450982666767
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 48.79010990302806
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 48.64654143938502
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 48.39133103125507
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 46.33858629491957
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 36.479713315430416
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 26.721216003430797
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 24.916974925023144
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 23.394062241392092
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 22.362534914400577
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 8.095467801108805
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.7788738117355238
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.38635278565588177
+            }
+          ]
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.989010989010989
+          },
+          "ranking": [
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 68.73292856345063
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 59.70842156716035
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 51.449919086251725
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 48.20832036726115
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 40.996180785392795
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 39.08375242033028
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 32.98559238214166
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 30.778393302245487
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 30.689025943412933
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 27.532751087469094
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 6.279530222116633
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.4372723309085103
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.32319698450257145
+            }
+          ]
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 0.9945054945054945
+          },
+          "ranking": [
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 70.57340609486404
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 60.675479839024625
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 50.198913080925564
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 45.32843670468058
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 43.32370226714259
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 27.92474765110334
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 25.898079937217943
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 22.59354467029904
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 19.379871314658565
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 19.29223976230131
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 6.514703463781049
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.6482013634265471
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.38434847399694333
+            }
+          ]
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 3,
+            "top_k_overlap_fraction": 1.0,
+            "spearman_rho": 1.0
+          },
+          "ranking": [
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 67.41430023696951
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 54.053774659648504
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 51.07984512434768
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 46.05026069299004
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 44.296897913327605
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 30.78563333434377
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 28.038461172193642
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 26.677194175333618
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 22.81090350608382
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 22.64990767640793
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 7.044938922383767
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.558005924311139
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.2547119379417825
+            }
+          ]
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "comparison": {
+            "shared_candidates": 13,
+            "top_k": 3,
+            "top_k_overlap_count": 2,
+            "top_k_overlap_fraction": 0.6666666666666666,
+            "spearman_rho": 0.9615384615384616
+          },
+          "ranking": [
+            {
+              "id": "cima",
+              "name": "Cima Volcanic Field",
+              "type": "candidate",
+              "score": 61.97702716902958
+            },
+            {
+              "id": "pinacate",
+              "name": "El Pinacate",
+              "type": "candidate",
+              "score": 59.128150956062164
+            },
+            {
+              "id": "kilauea",
+              "name": "Kilauea",
+              "type": "candidate",
+              "score": 49.45453559425607
+            },
+            {
+              "id": "atacama",
+              "name": "Atacama Yungay",
+              "type": "candidate",
+              "score": 47.175403411781424
+            },
+            {
+              "id": "wadi-rum",
+              "name": "Wadi Rum",
+              "type": "candidate",
+              "score": 38.45141321081708
+            },
+            {
+              "id": "tibesti",
+              "name": "Tibesti Volcanic Terrain",
+              "type": "candidate",
+              "score": 33.02532835628856
+            },
+            {
+              "id": "aden",
+              "name": "Aden Crater Region",
+              "type": "candidate",
+              "score": 24.308976806515087
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "type": "comparison",
+              "score": 23.678860750742878
+            },
+            {
+              "id": "qaidam",
+              "name": "Qaidam Basin",
+              "type": "candidate",
+              "score": 21.85592119504841
+            },
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "type": "comparison",
+              "score": 20.031512739868663
+            },
+            {
+              "id": "death-valley",
+              "name": "Death Valley",
+              "type": "candidate",
+              "score": 8.444634625163799
+            },
+            {
+              "id": "mauna-kea",
+              "name": "Mauna Kea",
+              "type": "candidate",
+              "score": 0.8661921419261469
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "type": "comparison",
+              "score": 0.5609086542957784
+            }
+          ]
+        }
+      ],
+      "comparison_diagnostic": {
+        "search_candidate_count": 10,
+        "comparison_count": 3,
+        "pair_count": 30,
+        "candidate_above_comparison_fraction": 0.8,
+        "interpretation": "Descriptive separation of a handpicked candidate group from labelled comparison sites. The groups are not independently validated binary terrain-analog labels, so this fraction is not a general accuracy estimate.",
+        "comparison_sites": [
+          {
+            "id": "kansas-control",
+            "name": "Kansas Plains Control",
+            "score": 21.59549142511463,
+            "expected_difference": "Low slope and relief relative to crater walls."
+          },
+          {
+            "id": "himalaya-control",
+            "name": "Himalaya Relief Control",
+            "score": 0.5402141835765986,
+            "expected_difference": "Strong relief and slopes relative to the Jezero floor setting."
+          },
+          {
+            "id": "amazon-control",
+            "name": "Amazon Surface Control",
+            "score": 25.85762980945953,
+            "expected_difference": "Forested surface context despite possible coarse-terrain similarity."
+          }
+        ]
+      },
+      "documented_analog_checks": [
+        {
+          "id": "death-valley",
+          "name": "Death Valley",
+          "rank": 11,
+          "score": 7.563534104542413,
+          "documented_dimension": "terrain",
+          "source_url": "https://science.nasa.gov/solar-system/analog-explorer/",
+          "comparison_scores": [
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "score": 21.59549142511463,
+              "score_difference": -14.031957320572218
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "score": 0.5402141835765986,
+              "score_difference": 7.023319920965815
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "score": 25.85762980945953,
+              "score_difference": -18.29409570491712
+            }
+          ],
+          "interpretation": "The published analogy concerns the stated dimension and planetary body. Its measured score against this exact regional reference is a separate observation."
+        },
+        {
+          "id": "atacama",
+          "name": "Atacama Yungay",
+          "rank": 3,
+          "score": 46.59078988853281,
+          "documented_dimension": "process",
+          "source_url": "https://science.nasa.gov/solar-system/analog-explorer/",
+          "comparison_scores": [
+            {
+              "id": "kansas-control",
+              "name": "Kansas Plains Control",
+              "score": 21.59549142511463,
+              "score_difference": 24.99529846341818
+            },
+            {
+              "id": "himalaya-control",
+              "name": "Himalaya Relief Control",
+              "score": 0.5402141835765986,
+              "score_difference": 46.05057570495621
+            },
+            {
+              "id": "amazon-control",
+              "name": "Amazon Surface Control",
+              "score": 25.85762980945953,
+              "score_difference": 20.73316007907328
+            }
+          ],
+          "interpretation": "The published analogy concerns the stated dimension and planetary body. Its measured score against this exact regional reference is a separate observation."
+        }
+      ]
+    }
+  ]
+}

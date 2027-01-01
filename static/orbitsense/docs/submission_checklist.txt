@@ -1,0 +1,35 @@
+OrbitSense submission checklist
+
+Prepared and checked locally
+
+[x] Thirteen measured Earth windows and two planetary references included.
+[x] NASA source records, crop checksums, and analysis limits included.
+[x] Feature JSON retained byte for byte from the measured release.
+[x] Flask route, static links, all elevation previews, and video delivery checked.
+[x] Twenty-four automated integration and scoring checks passed.
+[x] Browser checks covered target selection, weights, zero-weight validation,
+    controls filtering, map markers, CSV/JSON exports, and the 25-second demo.
+[x] Form text and resource credits prepared.
+
+Publish on the portfolio host
+
+[ ] Copy templates/orbitsense.html and the complete static/orbitsense folder.
+[ ] Add the route snippet to the existing Flask application.
+[ ] Commit and push through GitHub Desktop.
+[ ] Redeploy or restart the existing production Flask host.
+[ ] Open https://www.arminnabaei.com/orbitsense.html in a signed-out browser.
+[ ] Confirm maps, both targets, weight controls, and CSV/JSON downloads work there.
+[ ] Verify every public demo, source, crop pack, methodology, and credit link.
+[ ] Confirm the public video is accessible and no longer than 30 seconds.
+
+Complete the NASA Space Apps form
+
+[ ] Confirm the intended event and planetary analog challenge.
+[ ] Copy the prepared Project Name, Summary, and Project Details.
+[ ] Paste the verified full public demonstration and application URLs.
+[ ] Add the NASA resources and all other resources actually used.
+[ ] Review the form, required terms, and resource acknowledgements.
+[ ] Submit through the official portal and retain the confirmation.
+
+Preparing this package does not deploy it on the portfolio domain or submit
+it to NASA. Public-domain checks remain pending until the portfolio deployment.

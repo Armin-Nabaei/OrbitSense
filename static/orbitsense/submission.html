@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OrbitSense submission fields</title><meta name="description" content="Copy-ready project submission fields and measured findings for OrbitSense."><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+:root{color-scheme:light;--ink:#153044;--muted:#526674;--accent:#147d84;--line:#d5e0e2;--paper:#f4f6f4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header{background:#102b3b;color:white;padding:26px max(24px,calc((100vw - 1040px)/2))}header a{color:#b7edef}header h1{font-size:clamp(28px,4vw,42px);margin:18px 0 8px}header p{max-width:760px;color:#d2e0e3;margin:0}main{max-width:1040px;margin:32px auto;padding:0 24px}section{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;margin:20px 0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}h2{font-size:21px;margin:0}.meta{font-size:14px;color:var(--muted);margin:6px 0 12px}pre{font:15px/1.75 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}a{color:#116b76}button{border:1px solid #93b8bd;background:#eef7f5;color:#174b54;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;white-space:nowrap}button:hover{background:#dcefed}button:focus-visible,a:focus-visible{outline:3px solid #e4a75b;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:18px}.status{min-height:1.5em;color:var(--muted)}footer{padding:20px 0 40px;color:var(--muted)}@media(max-width:600px){section{padding:18px}.section-heading{align-items:flex-start}button{font-size:14px}main{padding:0 14px}}
+</style></head><body><header><nav><a href="../../orbitsense.html">Open OrbitSense</a><a href="demo.html">Project demonstration</a><a href="submission.txt" download>Download plain text</a><a href="source.zip">Source project</a></nav><h1>Submission fields</h1><p>Copy each complete field into the NASA Space Apps project form. The findings below use the saved measurements and equal feature weights.</p></header><main><p id="copy-status" class="status" role="status" aria-live="polite"></p><section><div class="section-heading"><h2>Project Name</h2><button type="button" data-copy="field-0">Copy field</button></div><pre id="field-0">OrbitSense</pre></section><section><div class="section-heading"><h2>Summary</h2><button type="button" data-copy="field-1">Copy field</button></div><p class="meta">146 words · 1033 characters</p><pre id="field-1">OrbitSense compares Earth terrain with defined reference windows near Shackleton Crater on the Moon and Jezero Crater on Mars. It processes NASADEM, LOLA and MOLA elevation observations on a common metric grid. Users can explore candidate areas and comparison controls on a map, adjust slope, roughness and relief weights, inspect source measurements, and download results. In this catalogue, Cima Volcanic Field ranks first for Jezero. The lunar comparison returns weak agreement, with the Himalaya control above every candidate. Evaluation compares the weighted method with a relief-only baseline and measures ranking changes across feature weights, window sizes and grid resolutions. Each result explains its measured agreements, differences and possible research use. The project supports initial screening of terrestrial field settings and shows where further observations are needed. Its scores describe terrain agreement within a selected catalogue, with documented limits from spatial resolution and the small evaluation set.</pre></section><section><div class="section-heading"><h2>Project Details</h2><button type="button" data-copy="field-2">Copy field</button></div><pre id="field-2">Problem and intended use
+
+Terrestrial analog research depends on the property and experiment being studied. A familiar site name or similar-looking image gives limited evidence about the terrain of an exact planetary reference area. OrbitSense makes that comparison explicit and lets the user inspect how measurements and priorities affect the ranking.
+
+Working solution
+
+The website compares 13 fixed Earth windows, comprising ten candidate areas and three labelled comparison controls, with two planetary reference windows. The interface provides an Earth map, target selection, adjustable feature weights, ranked comparisons, source measurements, explanations, and CSV or JSON downloads. Processing runs locally in Python. The website loads saved feature files and recalculates scores in the browser.
+
+Exact reference areas
+
+The lunar reference is a 25.6 km square centred at 89.67 degrees south, 129.78 degrees east near Shackleton. It includes crater, rim and exterior terrain. The Martian reference is a 25.6 km square centred at 18.4447 degrees north, 77.4508 degrees east near Jezero&#x27;s western floor and the Perseverance landing area. Each square spans minus 12,800 to plus 12,800 metres in a local azimuthal equidistant projection. Saved polygons and coordinate-system definitions document the footprints. These are mixed regional footprints. Geological unit boundaries are outside the measurements used here.
+
+Data and physical method
+
+Earth elevations come from NASADEM HGT v001. All selected Earth windows lie within its 60 degrees north to 56 degrees south coverage. The lunar reference uses NASA&#x27;s adjusted 80 m LOLA south-polar DEM in place of the global 118 m product. The Mars reference uses the MGS MOLA global DEM with nominal 463 m sampling, read through the USGS public S3 mirror because the original file endpoint returned HTTP 403 during acquisition. Source records explain coverage, native coordinate systems, grid spacing, interpolation, acquisition information, and crop hashes.
+
+The pipeline area-averages elevations to a common 800 m metric grid before deriving descriptors. It uses WGS84 for Earth, a 1,737,400 m lunar sphere, and a 3,396,190 m Martian sphere. The three core descriptors are median gradient slope in degrees, RMS height residual after removing a fitted plane in metres, and relative relief defined as the 95th minus 5th elevation percentile in metres. It excludes missing elevation and contaminated gradients. A window needs at least 95 percent valid elevation cells, adequate valid gradient support, and all three core features to receive a score.
+
+For each feature, similarity is exp(-absolute difference / tolerance). The score is 100 times the weighted mean of feature similarities. Weights are normalized. Tolerances use twice the robust spread of reference measurements across the nominal window and its perturbations, with declared floors of 1 degree for slope, 100 m for roughness, and 250 m for relief. These floors are design scales. The interface shows the actual target tolerances. Users can inspect the score contribution of each descriptor.
+
+Measured findings and evaluation
+
+With equal feature weights, Cima Volcanic Field ranks first for the Jezero reference at 63.78/100, followed by El Pinacate at 52.59 and Atacama Yungay at 46.59. For Shackleton, the Himalaya comparison control ranks first at 15.87. The highest candidate score is Mauna Kea at 1.73. The selected catalogue therefore provides weak agreement with this lunar reference under the declared model. The control remains in the results.
+
+The relief-only baseline returns the same top three sites as the full method for each target. This release has no demonstrated shortlist improvement over that baseline. Across 200 deterministic Dirichlet weight draws, mean top-three overlap with the equal-weight ranking is 1.00 for Shackleton and 0.90 for Jezero. A 19.2 km window changes one member of each top-three list. A 1,600 m grid changes one member of Jezero&#x27;s top three. The public evaluation includes all window and position variants, scores, rank correlations, and per-site rank acceptability.
+
+The evaluation also compares documented analog reference cases with the labelled controls. Existing NASA descriptions document specific geological, environmental or terrain relationships. Those descriptions do not establish binary ground-truth labels for these exact reference windows. Atacama&#x27;s documented scientific use and Kilauea&#x27;s lunar geology context remain separate from their measured terrain ranks. The small selected catalogue supports descriptive checks and sensitivity analysis. It does not establish a general prediction-accuracy rate.
+
+Benefits, impact and creative contribution
+
+The project brings actual planetary and Earth terrain observations into one inspectable comparison. Users can change a scientific priority, see the ranking update, and trace a result to its measurements and source crop. This can support initial selection of field settings for geological reconnaissance or regional terrain-planning research. Educators can also use the controls to explain why a partial analogy can hold for one property and fail for another. The contribution is the working integration of reproducible measurements, visible scoring choices, sensitivity results, and property-specific explanations.
+
+Tools and design choices
+
+Python, NumPy, Rasterio, GDAL, pyproj, Requests and Pillow support acquisition and preprocessing. The interface uses HTML, CSS, JavaScript and Leaflet. OpenStreetMap supplies the Earth basemap. Local preprocessing and saved files keep the public app lightweight. The source includes pinned processing dependencies, calculation and interface tests, reproducible source records, and Azure Static Web Apps deployment configuration. Deployment credentials are kept outside the source.
+
+Limitations and further work
+
+The catalogue is a purposive sample. Its rankings apply to the displayed windows, descriptors, physical scale and tolerance model. NASADEM is a radar-derived surface model and may include vegetation or structures. Its February 2000 observations can differ from current volcanic or built terrain. MOLA contains interpolated areas between laser tracks, and LOLA&#x27;s effective measurement support varies. This release has no bare-ground eligibility mask. Controls with vegetation or cultivated surfaces remain clearly labelled. The regional analysis does not establish habitability, landing safety, construction suitability, wheel-scale mobility, material identity or field access. Further work would add mapped geological units, finer observations and independently labelled reference cases.</pre></section><section><div class="section-heading"><h2>Project Demonstration</h2><button type="button" data-copy="field-3">Copy field</button></div><pre id="field-3"><a href="https://www.arminnabaei.com/static/orbitsense/demo.html" target="_blank" rel="noopener noreferrer">https://www.arminnabaei.com/static/orbitsense/demo.html</a></pre></section><section><div class="section-heading"><h2>Project</h2><button type="button" data-copy="field-4">Copy field</button></div><pre id="field-4"><a href="https://www.arminnabaei.com/orbitsense.html" target="_blank" rel="noopener noreferrer">https://www.arminnabaei.com/orbitsense.html</a></pre></section><section><div class="section-heading"><h2>NASA Data</h2><button type="button" data-copy="field-5">Copy field</button></div><pre id="field-5">NASADEM Merged DEM Global 1 arc second V001
+<a href="https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001</a>
+NASA JPL, 2020. NASA LP DAAC. Earth elevation observations used for all thirteen Earth windows.
+
+LRO LOLA adjusted south-polar DEM, 80 m
+<a href="https://pgda.gsfc.nasa.gov/products/90" target="_blank" rel="noopener noreferrer">https://pgda.gsfc.nasa.gov/products/90</a>
+<a href="https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF" target="_blank" rel="noopener noreferrer">https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF</a>
+Barker et al., 2023, The Planetary Science Journal 4, 183. NASA GSFC Planetary Geodesy Data Archive and LRO LOLA.
+<a href="https://doi.org/10.3847/PSJ/acf3e1" target="_blank" rel="noopener noreferrer">https://doi.org/10.3847/PSJ/acf3e1</a>
+
+Mars MGS MOLA DEM 463m
+<a href="https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m" target="_blank" rel="noopener noreferrer">https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m</a>
+<a href="https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif" target="_blank" rel="noopener noreferrer">https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif</a>
+NASA Mars Global Surveyor MOLA team and USGS Astrogeology Science Center. Mars elevation observations used for the Jezero reference.
+
+NASA Planetary Analog Explorer
+<a href="https://science.nasa.gov/solar-system/analog-explorer/" target="_blank" rel="noopener noreferrer">https://science.nasa.gov/solar-system/analog-explorer/</a>
+NASA Science. Contextual evidence for specific terrestrial analog research relationships. No gallery photographs are redistributed.</pre></section><section><div class="section-heading"><h2>Space Agency Partner &amp; Other Data</h2><button type="button" data-copy="field-6">Copy field</button></div><pre id="field-6">Microsoft Planetary Computer
+<a href="https://planetarycomputer.microsoft.com/dataset/nasadem" target="_blank" rel="noopener noreferrer">https://planetarycomputer.microsoft.com/dataset/nasadem</a>
+Public data catalogue and access route for NASADEM.
+
+OpenStreetMap
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org/copyright</a>
+Earth basemap data copyright OpenStreetMap contributors, available under the Open Database License. Attribution is displayed on the map.
+
+Leaflet 1.9.4
+<a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">https://leafletjs.com/</a>
+<a href="https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE" target="_blank" rel="noopener noreferrer">https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE</a>
+Interactive map library. Its BSD 2-Clause license is retained with the distributed library.
+
+Python
+<a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">https://www.python.org/</a>
+
+NumPy
+<a href="https://numpy.org/" target="_blank" rel="noopener noreferrer">https://numpy.org/</a>
+
+Rasterio and GDAL
+<a href="https://rasterio.readthedocs.io/" target="_blank" rel="noopener noreferrer">https://rasterio.readthedocs.io/</a>
+<a href="https://gdal.org/" target="_blank" rel="noopener noreferrer">https://gdal.org/</a>
+
+pyproj and PROJ
+<a href="https://pyproj4.github.io/pyproj/" target="_blank" rel="noopener noreferrer">https://pyproj4.github.io/pyproj/</a>
+<a href="https://proj.org/" target="_blank" rel="noopener noreferrer">https://proj.org/</a>
+
+Requests
+<a href="https://requests.readthedocs.io/" target="_blank" rel="noopener noreferrer">https://requests.readthedocs.io/</a>
+
+Pillow
+<a href="https://python-pillow.org/" target="_blank" rel="noopener noreferrer">https://python-pillow.org/</a>
+
+FFmpeg
+<a href="https://ffmpeg.org/" target="_blank" rel="noopener noreferrer">https://ffmpeg.org/</a>
+Encoding the short demonstration from actual application captures.
+
+Microsoft Azure Static Web Apps
+<a href="https://learn.microsoft.com/azure/static-web-apps/" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/azure/static-web-apps/</a>
+Optional deployment configuration and setup instructions included in the source project.
+
+Project source and full credits
+<a href="https://www.arminnabaei.com/static/orbitsense/source.zip" target="_blank" rel="noopener noreferrer">https://www.arminnabaei.com/static/orbitsense/source.zip</a>
+<a href="https://www.arminnabaei.com/static/orbitsense/credits.txt" target="_blank" rel="noopener noreferrer">https://www.arminnabaei.com/static/orbitsense/credits.txt</a>
+
+Flask and Jinja
+Role: portfolio page integration and static asset delivery.
+<a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener noreferrer">https://flask.palletsprojects.com/</a>
+<a href="https://jinja.palletsprojects.com/" target="_blank" rel="noopener noreferrer">https://jinja.palletsprojects.com/</a></pre></section><footer><a href="submission_checklist.txt">Submission checklist</a> · <a href="credits.txt">Full resource credits</a> · <a href="data/evaluation.json">Saved evaluation</a></footer></main><script>
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const field=document.getElementById(button.dataset.copy);const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText(field.textContent);status.textContent='Field copied.';}catch(error){const range=document.createRange();range.selectNodeContents(field);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Field selected. Use your browser copy command.';}}));
+</script></body></html>

@@ -1,0 +1,6687 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-11-15T04:41:50Z",
+  "analysis": {
+    "window_km": 25.6,
+    "resolution_m": 800,
+    "method": "Area-averaged regional terrain descriptors and weighted exponential similarity",
+    "formula": "score = 100 * sum_j(w_j * exp(-abs(x_j - t_j) / tau_j)) / sum_j(w_j)",
+    "default_weights": {
+      "slope_deg": 1,
+      "roughness_m": 1,
+      "relief_m": 1
+    },
+    "descriptor_definitions": {
+      "slope_deg": "Median slope in degrees from central elevation differences on the area-averaged 800 m grid; edge cells excluded.",
+      "roughness_m": "RMS elevation residual in metres after fitting and removing a plane over the entire metric window.",
+      "relief_m": "95th minus 5th elevation percentile, in metres, within the metric window."
+    },
+    "tolerance_method": "Per target, tau_j=max(declared floor_j,2*1.4826*MAD of the nominal and seven reference perturbation measurements). Floors are 1 degree slope,100 m detrended RMS,250 m relief. They are design scales, not calibrated errors.",
+    "valid_fraction_threshold": 0.95,
+    "missing_data_policy": "Exclude nodata and its contaminated slope differences. No score for a missing core descriptor or grid with under 95% valid cells.",
+    "catalogue": "Purposive fixed catalogue of ten candidate windows and three comparison controls. It is not a systematic global search.",
+    "scale_limit": "25.6 km regional footprint on an 800 m analysis grid. No assessment of local landing hazards, wheel-scale mobility, material identity, habitability or field access.",
+    "plan_departure": "The runnable release implements the current requested minimum with regional nominal and perturbation scales. It does not implement plan_2's four-level nested-unit retrieval, a few-hundred-window search, or six-family shortlist admission rule."
+  },
+  "sources": [
+    {
+      "id": "nasadem",
+      "name": "NASADEM HGT v001",
+      "agency": "NASA JPL / NASA LP DAAC",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
+      "doi": "https://doi.org/10.5067/MEaSURES/NASADEM/NASADEM_HGT.001",
+      "resolution_m": 30,
+      "resolution_note": "1 arc-second postings, about 30 m at the equator; longitude spacing decreases with latitude.",
+      "coverage": "Land between 60 degrees north and 56 degrees south. All thirteen selected Earth windows lie within this coverage.",
+      "access_url": "https://planetarycomputer.microsoft.com/dataset/nasadem",
+      "acquisition": "SRTM observations in February 2000; NASADEM reprocessing release v001.",
+      "credit": "NASA JPL, NASA LP DAAC and SRTM; public data distributed through Microsoft Planetary Computer.",
+      "limitations": "Radar-derived surface elevations can include vegetation and built structures. This release has no bare-ground land-cover gate; those contextual limitations are explicit."
+    },
+    {
+      "id": "lola-polar",
+      "name": "LRO LOLA adjusted south-polar DEM, 80 m",
+      "agency": "NASA GSFC / LRO LOLA",
+      "url": "https://pgda.gsfc.nasa.gov/products/90",
+      "resolution_m": 80,
+      "asset_url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
+      "coverage": "South-polar map of terrain near and south of 80 degrees south; selected reference and all variants are inside the raster.",
+      "credit": "Barker and colleagues, 2023; NASA GSFC Planetary Geodesy Data Archive; LRO LOLA.",
+      "replacement": "Used instead of the global 118 m LOLA DEM because this adjusted polar product is directly available as a cloud-optimized GeoTIFF and provides finer nominal sampling.",
+      "limitations": "80 m is grid spacing. Effective measurement support varies spatially; a fine posting is not a guarantee of 80 m independent information."
+    },
+    {
+      "id": "mola",
+      "name": "MGS MOLA global DEM, 463 m",
+      "agency": "NASA MGS / USGS Astrogeology",
+      "url": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "resolution_m": 463.09,
+      "asset_url": "https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif",
+      "coverage": "Global 128-pixel-per-degree Mars topography. The Jezero reference and all variants lie inside the raster.",
+      "credit": "NASA Mars Global Surveyor MOLA team and USGS Astrogeology Science Center.",
+      "access_note": "The original planetarymaps.usgs.gov file returned HTTP 403 in this build. The same named global DEM was read from the USGS asc-mars public S3 mirror.",
+      "limitations": "Grid cells between laser ground tracks are interpolated. Nominal 463 m spacing is not uniform independent measurement support. The analysis is regional and does not resolve local terrain hazards."
+    },
+    {
+      "id": "nasa-analogs",
+      "name": "NASA Planetary Analog Explorer",
+      "agency": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "resolution_m": null,
+      "credit": "NASA Science; image credits remain with their original contributors. No gallery images are redistributed.",
+      "role": "Independent context for documented scientific use of selected Earth regions, with analogy dimensions kept separate from terrain ranks."
+    }
+  ],
+  "targets": [
+    {
+      "id": "shackleton",
+      "name": "Shackleton region",
+      "body": "moon",
+      "lat": -89.67,
+      "lon": 129.78,
+      "description": "A metric square centred at 89.67 degrees south, 129.78 degrees east. The 25.6 km footprint samples Shackleton's crater, rim and exterior terrain together; it is a mixed regional reference, not a named landing site.",
+      "source_ids": [
+        "lola-polar"
+      ],
+      "limitations": "The footprint contains mixed landform units. Illumination, volatiles and thermal conditions are not scored. Coarse regional similarity cannot establish landing, mobility or construction safety.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "crop_path": "data/crops/shackleton.tif",
+      "crop_sha256": "af8b48c31e46a6b5ab2c1fb6f357b4d0e6bd5acbeab459386e7fc80781263e67",
+      "preview": "data/previews/shackleton.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"unknown\",ELLIPSOID[\"unknown\",1737400,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Reference meridian\",0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",-89.67,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",129.78,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.46868474,
+              -89.56795107
+            ],
+            [
+              25.88742006,
+              -89.61632362
+            ],
+            [
+              23.85200094,
+              -89.66431981
+            ],
+            [
+              21.14226116,
+              -89.71175157
+            ],
+            [
+              17.37776286,
+              -89.7582864
+            ],
+            [
+              11.85694193,
+              -89.80328674
+            ],
+            [
+              3.20534741,
+              -89.84540669
+            ],
+            [
+              -11.25923888,
+              -89.88153307
+            ],
+            [
+              -35.13442008,
+              -89.90459521
+            ],
+            [
+              -65.30557992,
+              -89.90459521
+            ],
+            [
+              -89.18076112,
+              -89.88153307
+            ],
+            [
+              -103.64534741,
+              -89.84540669
+            ],
+            [
+              -112.29694193,
+              -89.80328674
+            ],
+            [
+              -117.81776286,
+              -89.7582864
+            ],
+            [
+              -121.58226116,
+              -89.71175157
+            ],
+            [
+              -124.29200094,
+              -89.66431981
+            ],
+            [
+              -126.32742006,
+              -89.61632362
+            ],
+            [
+              -127.90868474,
+              -89.56795107
+            ],
+            [
+              -134.47571742,
+              -89.57575565
+            ],
+            [
+              -141.19702417,
+              -89.57782391
+            ],
+            [
+              -147.89164472,
+              -89.57407227
+            ],
+            [
+              -154.38281525,
+              -89.56465117
+            ],
+            [
+              -160.52422864,
+              -89.54991649
+            ],
+            [
+              -166.21578005,
+              -89.5303681
+            ],
+            [
+              -171.40598743,
+              -89.50657779
+            ],
+            [
+              -176.08440095,
+              -89.47912648
+            ],
+            [
+              179.73033246,
+              -89.44856064
+            ],
+            [
+              176.00218166,
+              -89.41536858
+            ],
+            [
+              172.68693589,
+              -89.37997192
+            ],
+            [
+              169.73843507,
+              -89.34272674
+            ],
+            [
+              167.11228291,
+              -89.30392971
+            ],
+            [
+              164.76775944,
+              -89.26382613
+            ],
+            [
+              162.66858139,
+              -89.2226182
+            ],
+            [
+              160.78299097,
+              -89.18047248
+            ],
+            [
+              159.08349073,
+              -89.13752644
+            ],
+            [
+              156.1256805,
+              -89.16071344
+            ],
+            [
+              153.0086601,
+              -89.18154074
+            ],
+            [
+              149.73913038,
+              -89.19982407
+            ],
+            [
+              146.32840832,
+              -89.21538555
+            ],
+            [
+              142.79277432,
+              -89.22806058
+            ],
+            [
+              139.15348421,
+              -89.23770514
+            ],
+            [
+              135.4363585,
+              -89.24420322
+            ],
+            [
+              131.67091482,
+              -89.2474733
+            ],
+            [
+              127.88908518,
+              -89.2474733
+            ],
+            [
+              124.1236415,
+              -89.24420322
+            ],
+            [
+              120.40651579,
+              -89.23770514
+            ],
+            [
+              116.76722568,
+              -89.22806058
+            ],
+            [
+              113.23159168,
+              -89.21538555
+            ],
+            [
+              109.82086962,
+              -89.19982407
+            ],
+            [
+              106.5513399,
+              -89.18154074
+            ],
+            [
+              103.4343195,
+              -89.16071344
+            ],
+            [
+              100.47650927,
+              -89.13752644
+            ],
+            [
+              98.77700903,
+              -89.18047248
+            ],
+            [
+              96.89141861,
+              -89.2226182
+            ],
+            [
+              94.79224056,
+              -89.26382613
+            ],
+            [
+              92.44771709,
+              -89.30392971
+            ],
+            [
+              89.82156493,
+              -89.34272674
+            ],
+            [
+              86.87306411,
+              -89.37997192
+            ],
+            [
+              83.55781834,
+              -89.41536858
+            ],
+            [
+              79.82966754,
+              -89.44856064
+            ],
+            [
+              75.64440095,
+              -89.47912648
+            ],
+            [
+              70.96598743,
+              -89.50657779
+            ],
+            [
+              65.77578005,
+              -89.5303681
+            ],
+            [
+              60.08422864,
+              -89.54991649
+            ],
+            [
+              53.94281525,
+              -89.56465117
+            ],
+            [
+              47.45164472,
+              -89.57407227
+            ],
+            [
+              40.75702417,
+              -89.57782391
+            ],
+            [
+              34.03571742,
+              -89.57575565
+            ],
+            [
+              27.46868474,
+              -89.56795107
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -176.08440095,
+        -89.90459521,
+        179.73033246,
+        -89.13752644
+      ],
+      "features": {
+        "slope_deg": 18.05124241,
+        "roughness_m": 1174.88253342,
+        "relief_m": 3914.14871968
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 31.58585677,
+      "min_elevation_m": -2833.244,
+      "max_elevation_m": 1671.921,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 30.08732501,
+            "roughness_m": 1322.4761632,
+            "relief_m": 4041.30682344
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 32.00783195,
+          "min_elevation_m": -2833.244,
+          "max_elevation_m": 1671.927
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 12.64556121,
+            "roughness_m": 982.622848,
+            "relief_m": 3635.15060399
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.15380877,
+          "min_elevation_m": -2833.243,
+          "max_elevation_m": 1921.34
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 20.32159937,
+            "roughness_m": 1163.79369761,
+            "relief_m": 3865.07377727
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.1221146,
+          "min_elevation_m": -2789.487,
+          "max_elevation_m": 1542.148
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 17.78766251,
+            "roughness_m": 1153.39187267,
+            "relief_m": 4012.28966172
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.58602721,
+          "min_elevation_m": -2833.244,
+          "max_elevation_m": 1921.34
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 17.72786606,
+            "roughness_m": 1138.29242061,
+            "relief_m": 3824.27222523
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.58570732,
+          "min_elevation_m": -2833.243,
+          "max_elevation_m": 1671.927
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 16.18187049,
+            "roughness_m": 1161.22206494,
+            "relief_m": 3895.78642041
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.58585677,
+          "min_elevation_m": -2833.244,
+          "max_elevation_m": 1671.921
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 17.96096957,
+            "roughness_m": 1125.14164954,
+            "relief_m": 3914.14871968
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.58585677,
+          "min_elevation_m": -2833.244,
+          "max_elevation_m": 1671.921
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented.",
+      "tolerances": {
+        "slope_deg": 2.77153081,
+        "roughness_m": 100.0,
+        "relief_m": 250.0
+      }
+    },
+    {
+      "id": "jezero",
+      "name": "Jezero western floor",
+      "body": "mars",
+      "lat": 18.4447,
+      "lon": 77.4508,
+      "description": "A metric square centred at 18.4447 degrees north, 77.4508 degrees east near the Perseverance landing area. The 25.6 km footprint samples western crater-floor terrain and adjacent relief. It is a regional mixed-footprint comparison, not a unit-level delta model.",
+      "source_ids": [
+        "mola"
+      ],
+      "limitations": "MOLA's nominal 463 m grid contains interpolated gaps between laser tracks. The analysis cannot resolve local boulders, fan-front detail or wheel-scale hazards. Composition and habitability are assessed separately from terrain.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "crop_path": "data/crops/jezero.tif",
+      "crop_sha256": "4d8d8fdb21f0db4e99efe5180e5ae240d1198fe940ceba92485ee270c8e8465f",
+      "preview": "data/previews/jezero.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"unknown\",ELLIPSOID[\"unknown\",3396190,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Reference meridian\",0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",18.4447,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",77.4508,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.22344722,
+              18.22862122
+            ],
+            [
+              77.25019458,
+              18.22865112
+            ],
+            [
+              77.27694196,
+              18.22867729
+            ],
+            [
+              77.30368933,
+              18.22869972
+            ],
+            [
+              77.33043672,
+              18.22871841
+            ],
+            [
+              77.35718411,
+              18.22873336
+            ],
+            [
+              77.3839315,
+              18.22874458
+            ],
+            [
+              77.4106789,
+              18.22875205
+            ],
+            [
+              77.4374263,
+              18.22875579
+            ],
+            [
+              77.4641737,
+              18.22875579
+            ],
+            [
+              77.4909211,
+              18.22875205
+            ],
+            [
+              77.5176685,
+              18.22874458
+            ],
+            [
+              77.54441589,
+              18.22873336
+            ],
+            [
+              77.57116328,
+              18.22871841
+            ],
+            [
+              77.59791067,
+              18.22869972
+            ],
+            [
+              77.62465804,
+              18.22867729
+            ],
+            [
+              77.65140542,
+              18.22865112
+            ],
+            [
+              77.67815278,
+              18.22862122
+            ],
+            [
+              77.67818613,
+              18.25402628
+            ],
+            [
+              77.67821951,
+              18.27943135
+            ],
+            [
+              77.67825294,
+              18.30483641
+            ],
+            [
+              77.6782864,
+              18.33024148
+            ],
+            [
+              77.67831991,
+              18.35564655
+            ],
+            [
+              77.67835345,
+              18.38105161
+            ],
+            [
+              77.67838704,
+              18.40645668
+            ],
+            [
+              77.67842066,
+              18.43186174
+            ],
+            [
+              77.67845432,
+              18.45726681
+            ],
+            [
+              77.67848803,
+              18.48267188
+            ],
+            [
+              77.67852177,
+              18.50807694
+            ],
+            [
+              77.67855556,
+              18.53348201
+            ],
+            [
+              77.67858938,
+              18.55888707
+            ],
+            [
+              77.67862324,
+              18.58429214
+            ],
+            [
+              77.67865715,
+              18.6096972
+            ],
+            [
+              77.67869109,
+              18.63510227
+            ],
+            [
+              77.67872507,
+              18.66050734
+            ],
+            [
+              77.65191038,
+              18.66053754
+            ],
+            [
+              77.62509568,
+              18.66056398
+            ],
+            [
+              77.59828097,
+              18.66058663
+            ],
+            [
+              77.57146626,
+              18.66060551
+            ],
+            [
+              77.54465154,
+              18.66062061
+            ],
+            [
+              77.51783682,
+              18.66063194
+            ],
+            [
+              77.49102209,
+              18.66063949
+            ],
+            [
+              77.46420736,
+              18.66064327
+            ],
+            [
+              77.43739264,
+              18.66064327
+            ],
+            [
+              77.41057791,
+              18.66063949
+            ],
+            [
+              77.38376318,
+              18.66063194
+            ],
+            [
+              77.35694846,
+              18.66062061
+            ],
+            [
+              77.33013374,
+              18.66060551
+            ],
+            [
+              77.30331903,
+              18.66058663
+            ],
+            [
+              77.27650432,
+              18.66056398
+            ],
+            [
+              77.24968962,
+              18.66053754
+            ],
+            [
+              77.22287493,
+              18.66050734
+            ],
+            [
+              77.22290891,
+              18.63510227
+            ],
+            [
+              77.22294285,
+              18.6096972
+            ],
+            [
+              77.22297676,
+              18.58429214
+            ],
+            [
+              77.22301062,
+              18.55888707
+            ],
+            [
+              77.22304444,
+              18.53348201
+            ],
+            [
+              77.22307823,
+              18.50807694
+            ],
+            [
+              77.22311197,
+              18.48267188
+            ],
+            [
+              77.22314568,
+              18.45726681
+            ],
+            [
+              77.22317934,
+              18.43186174
+            ],
+            [
+              77.22321296,
+              18.40645668
+            ],
+            [
+              77.22324655,
+              18.38105161
+            ],
+            [
+              77.22328009,
+              18.35564655
+            ],
+            [
+              77.2233136,
+              18.33024148
+            ],
+            [
+              77.22334706,
+              18.30483641
+            ],
+            [
+              77.22338049,
+              18.27943135
+            ],
+            [
+              77.22341387,
+              18.25402628
+            ],
+            [
+              77.22344722,
+              18.22862122
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        77.22287493,
+        18.22862122,
+        77.67872507,
+        18.66064327
+      ],
+      "features": {
+        "slope_deg": 1.31806031,
+        "roughness_m": 139.12685245,
+        "relief_m": 803.06149943
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 7.00185408,
+      "min_elevation_m": -2712.83,
+      "max_elevation_m": -1599.489,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 1.32561461,
+            "roughness_m": 115.74353548,
+            "relief_m": 684.65697682
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 7.35555161,
+          "min_elevation_m": -2681.143,
+          "max_elevation_m": -1833.002
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 1.36048282,
+            "roughness_m": 149.94232114,
+            "relief_m": 810.93102444
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.61557963,
+          "min_elevation_m": -2712.826,
+          "max_elevation_m": -1599.355
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 1.22072036,
+            "roughness_m": 136.33967742,
+            "relief_m": 800.34673398
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.66335259,
+          "min_elevation_m": -2704.593,
+          "max_elevation_m": -1639.556
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 0.95783251,
+            "roughness_m": 134.9692691,
+            "relief_m": 682.41266901
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.89163096,
+          "min_elevation_m": -2712.827,
+          "max_elevation_m": -1599.577
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 1.65546516,
+            "roughness_m": 132.19388537,
+            "relief_m": 796.48685738
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 7.08054601,
+          "min_elevation_m": -2690.852,
+          "max_elevation_m": -1599.432
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 1.37540542,
+            "roughness_m": 127.4334194,
+            "relief_m": 744.37423632
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.63048147,
+          "min_elevation_m": -2681.13,
+          "max_elevation_m": -1731.334
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 1.3225375,
+            "roughness_m": 150.07363681,
+            "relief_m": 832.19941256
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 7.49850658,
+          "min_elevation_m": -2712.83,
+          "max_elevation_m": -1599.489
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented.",
+      "tolerances": {
+        "slope_deg": 1.0,
+        "roughness_m": 100.0,
+        "relief_m": 250.0
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "death-valley",
+      "name": "Death Valley",
+      "lat": 36.25,
+      "lon": -116.85,
+      "type": "candidate",
+      "country": "United States",
+      "description": "Badwater basin and its surrounding mountain flanks.",
+      "interpretation": "Compare the regional basin and mountain transition with the selected planetary window.",
+      "exploration_use": "Regional terrain-aware route planning and field observation procedures.",
+      "limitations": "The regional DEM does not measure boulder hazards or soil mechanics. Earth atmosphere, gravity and weathering differ.",
+      "evidence": {
+        "documented_analog_for": [
+          "mars"
+        ],
+        "dimension": "terrain",
+        "source_url": "https://science.nasa.gov/solar-system/analog-explorer/"
+      },
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/death-valley.tif",
+      "crop_sha256": "318d36eb60024e0f0d7b26d3bcf675c1cfad2a4307f3046e6da2f8bd26330776",
+      "preview": "data/previews/death-valley.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",36.25,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-116.85,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -116.99220595,
+              36.13456122
+            ],
+            [
+              -116.97547586,
+              36.13457994
+            ],
+            [
+              -116.95874576,
+              36.13459633
+            ],
+            [
+              -116.94201566,
+              36.13461038
+            ],
+            [
+              -116.92528554,
+              36.13462208
+            ],
+            [
+              -116.90855543,
+              36.13463145
+            ],
+            [
+              -116.89182531,
+              36.13463847
+            ],
+            [
+              -116.87509519,
+              36.13464315
+            ],
+            [
+              -116.85836506,
+              36.13464549
+            ],
+            [
+              -116.84163494,
+              36.13464549
+            ],
+            [
+              -116.82490481,
+              36.13464315
+            ],
+            [
+              -116.80817469,
+              36.13463847
+            ],
+            [
+              -116.79144457,
+              36.13463145
+            ],
+            [
+              -116.77471446,
+              36.13462208
+            ],
+            [
+              -116.75798434,
+              36.13461038
+            ],
+            [
+              -116.74125424,
+              36.13459633
+            ],
+            [
+              -116.72452414,
+              36.13457994
+            ],
+            [
+              -116.70779405,
+              36.13456122
+            ],
+            [
+              -116.70776953,
+              36.14813239
+            ],
+            [
+              -116.707745,
+              36.16170354
+            ],
+            [
+              -116.70772046,
+              36.17527465
+            ],
+            [
+              -116.7076959,
+              36.18884573
+            ],
+            [
+              -116.70767133,
+              36.20241679
+            ],
+            [
+              -116.70764675,
+              36.21598781
+            ],
+            [
+              -116.70762215,
+              36.2295588
+            ],
+            [
+              -116.70759754,
+              36.24312976
+            ],
+            [
+              -116.70757291,
+              36.25670069
+            ],
+            [
+              -116.70754827,
+              36.27027159
+            ],
+            [
+              -116.70752362,
+              36.28384246
+            ],
+            [
+              -116.70749895,
+              36.29741329
+            ],
+            [
+              -116.70747427,
+              36.3109841
+            ],
+            [
+              -116.70744958,
+              36.32455487
+            ],
+            [
+              -116.70742487,
+              36.33812562
+            ],
+            [
+              -116.70740015,
+              36.35169633
+            ],
+            [
+              -116.70737541,
+              36.36526701
+            ],
+            [
+              -116.72415476,
+              36.36528583
+            ],
+            [
+              -116.74093411,
+              36.36530229
+            ],
+            [
+              -116.75771346,
+              36.36531641
+            ],
+            [
+              -116.77449283,
+              36.36532817
+            ],
+            [
+              -116.79127219,
+              36.36533758
+            ],
+            [
+              -116.80805156,
+              36.36534463
+            ],
+            [
+              -116.82483094,
+              36.36534934
+            ],
+            [
+              -116.84161031,
+              36.36535169
+            ],
+            [
+              -116.85838969,
+              36.36535169
+            ],
+            [
+              -116.87516906,
+              36.36534934
+            ],
+            [
+              -116.89194844,
+              36.36534463
+            ],
+            [
+              -116.90872781,
+              36.36533758
+            ],
+            [
+              -116.92550717,
+              36.36532817
+            ],
+            [
+              -116.94228654,
+              36.36531641
+            ],
+            [
+              -116.95906589,
+              36.36530229
+            ],
+            [
+              -116.97584524,
+              36.36528583
+            ],
+            [
+              -116.99262459,
+              36.36526701
+            ],
+            [
+              -116.99259985,
+              36.35169633
+            ],
+            [
+              -116.99257513,
+              36.33812562
+            ],
+            [
+              -116.99255042,
+              36.32455487
+            ],
+            [
+              -116.99252573,
+              36.3109841
+            ],
+            [
+              -116.99250105,
+              36.29741329
+            ],
+            [
+              -116.99247638,
+              36.28384246
+            ],
+            [
+              -116.99245173,
+              36.27027159
+            ],
+            [
+              -116.99242709,
+              36.25670069
+            ],
+            [
+              -116.99240246,
+              36.24312976
+            ],
+            [
+              -116.99237785,
+              36.2295588
+            ],
+            [
+              -116.99235325,
+              36.21598781
+            ],
+            [
+              -116.99232867,
+              36.20241679
+            ],
+            [
+              -116.9923041,
+              36.18884573
+            ],
+            [
+              -116.99227954,
+              36.17527465
+            ],
+            [
+              -116.992255,
+              36.16170354
+            ],
+            [
+              -116.99223047,
+              36.14813239
+            ],
+            [
+              -116.99220595,
+              36.13456122
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -116.99262459,
+        36.13456122,
+        -116.70737541,
+        36.36535169
+      ],
+      "features": {
+        "slope_deg": 4.29844634,
+        "roughness_m": 440.2459806,
+        "relief_m": 1319.15087032
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 16.04582385,
+      "min_elevation_m": -85.278,
+      "max_elevation_m": 1619.288,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.23236428,
+            "roughness_m": 256.17056956,
+            "relief_m": 814.54361418
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 12.29033114,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 1294.581
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 5.24543419,
+            "roughness_m": 539.4153418,
+            "relief_m": 1534.49641348
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 16.38315183,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 2046.512
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 4.05539229,
+            "roughness_m": 434.43055035,
+            "relief_m": 1303.98586033
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 13.23781165,
+          "min_elevation_m": -84.895,
+          "max_elevation_m": 1535.186
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 4.11644775,
+            "roughness_m": 367.58995166,
+            "relief_m": 1440.32576662
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 16.0216962,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 1619.217
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 4.3432149,
+            "roughness_m": 412.17019426,
+            "relief_m": 1473.81421124
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 16.69437228,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 2046.512
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 4.29844634,
+            "roughness_m": 420.55454013,
+            "relief_m": 1309.62507462
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 15.91136271,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 1619.288
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 4.14513942,
+            "roughness_m": 447.07915001,
+            "relief_m": 1319.14926652
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 16.09797131,
+          "min_elevation_m": -85.278,
+          "max_elevation_m": 1619.288
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "kilauea",
+      "name": "Kilauea",
+      "lat": 19.45,
+      "lon": -155.27,
+      "type": "candidate",
+      "country": "United States",
+      "description": "Summit caldera and adjacent volcanic terrain on Hawaii Island.",
+      "interpretation": "A volcanic setting with regional terrain measurements and independently documented lunar fieldwork context.",
+      "exploration_use": "Geological observation and sampling procedures, with terrain constraints checked separately.",
+      "limitations": "The NASADEM observation dates to 2000. Volcanic changes since then are outside this snapshot. Basalt fieldwork evidence does not establish a Shackleton terrain match.",
+      "evidence": {
+        "documented_analog_for": [
+          "moon"
+        ],
+        "dimension": "geology",
+        "source_url": "https://science.nasa.gov/solar-system/analog-explorer/"
+      },
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/kilauea.tif",
+      "crop_sha256": "1138b3eff10a804149e15be2faf655d9aaab9d16ca4ef270192aa1e5da6764fc",
+      "preview": "data/previews/kilauea.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",19.45,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-155.27,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -155.39181195,
+              19.33432798
+            ],
+            [
+              -155.37748114,
+              19.33433703
+            ],
+            [
+              -155.36315032,
+              19.33434494
+            ],
+            [
+              -155.34881951,
+              19.33435173
+            ],
+            [
+              -155.33448869,
+              19.33435738
+            ],
+            [
+              -155.32015787,
+              19.33436191
+            ],
+            [
+              -155.30582705,
+              19.3343653
+            ],
+            [
+              -155.29149623,
+              19.33436756
+            ],
+            [
+              -155.27716541,
+              19.33436869
+            ],
+            [
+              -155.26283459,
+              19.33436869
+            ],
+            [
+              -155.24850377,
+              19.33436756
+            ],
+            [
+              -155.23417295,
+              19.3343653
+            ],
+            [
+              -155.21984213,
+              19.33436191
+            ],
+            [
+              -155.20551131,
+              19.33435738
+            ],
+            [
+              -155.19118049,
+              19.33435173
+            ],
+            [
+              -155.17684968,
+              19.33434494
+            ],
+            [
+              -155.16251886,
+              19.33433703
+            ],
+            [
+              -155.14818805,
+              19.33432798
+            ],
+            [
+              -155.14817794,
+              19.34793171
+            ],
+            [
+              -155.14816782,
+              19.36153542
+            ],
+            [
+              -155.1481577,
+              19.37513911
+            ],
+            [
+              -155.14814757,
+              19.38874278
+            ],
+            [
+              -155.14813744,
+              19.40234643
+            ],
+            [
+              -155.1481273,
+              19.41595006
+            ],
+            [
+              -155.14811715,
+              19.42955367
+            ],
+            [
+              -155.148107,
+              19.44315726
+            ],
+            [
+              -155.14809684,
+              19.45676082
+            ],
+            [
+              -155.14808667,
+              19.47036437
+            ],
+            [
+              -155.1480765,
+              19.4839679
+            ],
+            [
+              -155.14806632,
+              19.4975714
+            ],
+            [
+              -155.14805614,
+              19.51117489
+            ],
+            [
+              -155.14804595,
+              19.52477836
+            ],
+            [
+              -155.14803575,
+              19.5383818
+            ],
+            [
+              -155.14802555,
+              19.55198522
+            ],
+            [
+              -155.14801534,
+              19.56558863
+            ],
+            [
+              -155.16236647,
+              19.56559772
+            ],
+            [
+              -155.1767176,
+              19.56560568
+            ],
+            [
+              -155.19106874,
+              19.5656125
+            ],
+            [
+              -155.20541988,
+              19.56561818
+            ],
+            [
+              -155.21977101,
+              19.56562273
+            ],
+            [
+              -155.23412215,
+              19.56562614
+            ],
+            [
+              -155.24847329,
+              19.56562841
+            ],
+            [
+              -155.26282443,
+              19.56562955
+            ],
+            [
+              -155.27717557,
+              19.56562955
+            ],
+            [
+              -155.29152671,
+              19.56562841
+            ],
+            [
+              -155.30587785,
+              19.56562614
+            ],
+            [
+              -155.32022899,
+              19.56562273
+            ],
+            [
+              -155.33458012,
+              19.56561818
+            ],
+            [
+              -155.34893126,
+              19.5656125
+            ],
+            [
+              -155.3632824,
+              19.56560568
+            ],
+            [
+              -155.37763353,
+              19.56559772
+            ],
+            [
+              -155.39198466,
+              19.56558863
+            ],
+            [
+              -155.39197445,
+              19.55198522
+            ],
+            [
+              -155.39196425,
+              19.5383818
+            ],
+            [
+              -155.39195405,
+              19.52477836
+            ],
+            [
+              -155.39194386,
+              19.51117489
+            ],
+            [
+              -155.39193368,
+              19.4975714
+            ],
+            [
+              -155.3919235,
+              19.4839679
+            ],
+            [
+              -155.39191333,
+              19.47036437
+            ],
+            [
+              -155.39190316,
+              19.45676082
+            ],
+            [
+              -155.391893,
+              19.44315726
+            ],
+            [
+              -155.39188285,
+              19.42955367
+            ],
+            [
+              -155.3918727,
+              19.41595006
+            ],
+            [
+              -155.39186256,
+              19.40234643
+            ],
+            [
+              -155.39185243,
+              19.38874278
+            ],
+            [
+              -155.3918423,
+              19.37513911
+            ],
+            [
+              -155.39183218,
+              19.36153542
+            ],
+            [
+              -155.39182206,
+              19.34793171
+            ],
+            [
+              -155.39181195,
+              19.33432798
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -155.39198466,
+        19.33432798,
+        -155.14801534,
+        19.56562955
+      ],
+      "features": {
+        "slope_deg": 2.80007258,
+        "roughness_m": 182.13158253,
+        "relief_m": 1160.10885817
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 4.97709687,
+      "min_elevation_m": 665.425,
+      "max_elevation_m": 2325.103,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.72953676,
+            "roughness_m": 127.5971734,
+            "relief_m": 779.48187187
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.69924828,
+          "min_elevation_m": 854.284,
+          "max_elevation_m": 2027.825
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 3.02953993,
+            "roughness_m": 233.46594217,
+            "relief_m": 1533.25770979
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.7040392,
+          "min_elevation_m": 190.962,
+          "max_elevation_m": 2616.028
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 2.73280799,
+            "roughness_m": 181.26256487,
+            "relief_m": 1161.51614158
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.6867478,
+          "min_elevation_m": 692.01,
+          "max_elevation_m": 2283.513
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 2.61928021,
+            "roughness_m": 157.64153466,
+            "relief_m": 1036.20995071
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.19287534,
+          "min_elevation_m": 488.328,
+          "max_elevation_m": 2043.722
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 3.13054433,
+            "roughness_m": 201.95239194,
+            "relief_m": 1345.60243364
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.94209644,
+          "min_elevation_m": 797.422,
+          "max_elevation_m": 2616.028
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 3.10818258,
+            "roughness_m": 177.26019511,
+            "relief_m": 1237.34584932
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.06173776,
+          "min_elevation_m": 617.304,
+          "max_elevation_m": 2325.103
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 2.69817129,
+            "roughness_m": 167.33093324,
+            "relief_m": 1067.94808174
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.30347314,
+          "min_elevation_m": 318.882,
+          "max_elevation_m": 2318.405
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "mauna-kea",
+      "name": "Mauna Kea",
+      "lat": 19.82,
+      "lon": -155.47,
+      "type": "candidate",
+      "country": "United States",
+      "description": "High volcanic summit terrain and surrounding slopes.",
+      "interpretation": "An exploratory regional terrain sample. Its rank is determined only by the measured descriptors.",
+      "exploration_use": "Study the effect of regional slope and relief on observation and route-planning strategies.",
+      "limitations": "No target-specific analog status is asserted. Terrain scores do not establish compositional, thermal or operational equivalence.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/mauna-kea.tif",
+      "crop_sha256": "4142a0041f64da2de496ef61de79a002cd441b0f3558efe26127497b3569befd",
+      "preview": "data/previews/mauna-kea.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",19.82,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-155.47,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -155.59208947,
+              19.70433188
+            ],
+            [
+              -155.57772601,
+              19.70434111
+            ],
+            [
+              -155.56336254,
+              19.70434919
+            ],
+            [
+              -155.54899908,
+              19.70435612
+            ],
+            [
+              -155.53463561,
+              19.70436189
+            ],
+            [
+              -155.52027214,
+              19.7043665
+            ],
+            [
+              -155.50590867,
+              19.70436996
+            ],
+            [
+              -155.4915452,
+              19.70437227
+            ],
+            [
+              -155.47718173,
+              19.70437343
+            ],
+            [
+              -155.46281827,
+              19.70437343
+            ],
+            [
+              -155.4484548,
+              19.70437227
+            ],
+            [
+              -155.43409133,
+              19.70436996
+            ],
+            [
+              -155.41972786,
+              19.7043665
+            ],
+            [
+              -155.40536439,
+              19.70436189
+            ],
+            [
+              -155.39100092,
+              19.70435612
+            ],
+            [
+              -155.37663746,
+              19.70434919
+            ],
+            [
+              -155.36227399,
+              19.70434111
+            ],
+            [
+              -155.34791053,
+              19.70433188
+            ],
+            [
+              -155.34790019,
+              19.71793505
+            ],
+            [
+              -155.34788984,
+              19.73153821
+            ],
+            [
+              -155.34787949,
+              19.74514134
+            ],
+            [
+              -155.34786912,
+              19.75874445
+            ],
+            [
+              -155.34785876,
+              19.77234754
+            ],
+            [
+              -155.34784838,
+              19.78595061
+            ],
+            [
+              -155.347838,
+              19.79955366
+            ],
+            [
+              -155.34782762,
+              19.81315669
+            ],
+            [
+              -155.34781722,
+              19.8267597
+            ],
+            [
+              -155.34780683,
+              19.84036269
+            ],
+            [
+              -155.34779642,
+              19.85396566
+            ],
+            [
+              -155.34778601,
+              19.8675686
+            ],
+            [
+              -155.34777559,
+              19.88117153
+            ],
+            [
+              -155.34776517,
+              19.89477443
+            ],
+            [
+              -155.34775474,
+              19.90837732
+            ],
+            [
+              -155.3477443,
+              19.92198018
+            ],
+            [
+              -155.34773386,
+              19.93558302
+            ],
+            [
+              -155.3621181,
+              19.93559231
+            ],
+            [
+              -155.37650235,
+              19.93560043
+            ],
+            [
+              -155.3908866,
+              19.93560739
+            ],
+            [
+              -155.40527086,
+              19.93561319
+            ],
+            [
+              -155.41965511,
+              19.93561783
+            ],
+            [
+              -155.43403936,
+              19.93562131
+            ],
+            [
+              -155.44842362,
+              19.93562363
+            ],
+            [
+              -155.46280787,
+              19.93562479
+            ],
+            [
+              -155.47719213,
+              19.93562479
+            ],
+            [
+              -155.49157638,
+              19.93562363
+            ],
+            [
+              -155.50596064,
+              19.93562131
+            ],
+            [
+              -155.52034489,
+              19.93561783
+            ],
+            [
+              -155.53472914,
+              19.93561319
+            ],
+            [
+              -155.5491134,
+              19.93560739
+            ],
+            [
+              -155.56349765,
+              19.93560043
+            ],
+            [
+              -155.5778819,
+              19.93559231
+            ],
+            [
+              -155.59226614,
+              19.93558302
+            ],
+            [
+              -155.5922557,
+              19.92198018
+            ],
+            [
+              -155.59224526,
+              19.90837732
+            ],
+            [
+              -155.59223483,
+              19.89477443
+            ],
+            [
+              -155.59222441,
+              19.88117153
+            ],
+            [
+              -155.59221399,
+              19.8675686
+            ],
+            [
+              -155.59220358,
+              19.85396566
+            ],
+            [
+              -155.59219317,
+              19.84036269
+            ],
+            [
+              -155.59218278,
+              19.8267597
+            ],
+            [
+              -155.59217238,
+              19.81315669
+            ],
+            [
+              -155.592162,
+              19.79955366
+            ],
+            [
+              -155.59215162,
+              19.78595061
+            ],
+            [
+              -155.59214124,
+              19.77234754
+            ],
+            [
+              -155.59213088,
+              19.75874445
+            ],
+            [
+              -155.59212051,
+              19.74514134
+            ],
+            [
+              -155.59211016,
+              19.73153821
+            ],
+            [
+              -155.59209981,
+              19.71793505
+            ],
+            [
+              -155.59208947,
+              19.70433188
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -155.59226614,
+        19.70433188,
+        -155.34773386,
+        19.93562479
+      ],
+      "features": {
+        "slope_deg": 9.49758923,
+        "roughness_m": 655.65270158,
+        "relief_m": 2105.85119125
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 15.45219276,
+      "min_elevation_m": 1211.678,
+      "max_elevation_m": 4111.184,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 11.63775905,
+            "roughness_m": 571.83070352,
+            "relief_m": 1878.22056405
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 16.47638116,
+          "min_elevation_m": 1588.223,
+          "max_elevation_m": 4111.101
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 7.4327931,
+            "roughness_m": 671.64279569,
+            "relief_m": 2308.89851738
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 13.99230729,
+          "min_elevation_m": 993.763,
+          "max_elevation_m": 4111.184
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 9.83319857,
+            "roughness_m": 651.51524139,
+            "relief_m": 2095.72359864
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 14.66937198,
+          "min_elevation_m": 1249.084,
+          "max_elevation_m": 4052.884
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 8.96395565,
+            "roughness_m": 642.28779127,
+            "relief_m": 2126.49663509
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 15.43613847,
+          "min_elevation_m": 1337.05,
+          "max_elevation_m": 4111.163
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 9.30551744,
+            "roughness_m": 615.57707734,
+            "relief_m": 2240.69946569
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 15.45527802,
+          "min_elevation_m": 1029.928,
+          "max_elevation_m": 4111.153
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 9.44777026,
+            "roughness_m": 641.84899167,
+            "relief_m": 2370.6283113
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 15.45219276,
+          "min_elevation_m": 1093.149,
+          "max_elevation_m": 4111.184
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 8.84447666,
+            "roughness_m": 568.2471989,
+            "relief_m": 1979.2112243
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 15.41151088,
+          "min_elevation_m": 1406.989,
+          "max_elevation_m": 4111.184
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "atacama",
+      "name": "Atacama Yungay",
+      "lat": -24.07,
+      "lon": -69.98,
+      "type": "candidate",
+      "country": "Chile",
+      "description": "Arid basin and hills near the Yungay research area.",
+      "interpretation": "A desert terrain sample within a region NASA uses for Mars-related biosignature investigations.",
+      "exploration_use": "Relate regional terrain to field sampling layouts and instrument deployment.",
+      "limitations": "Documented Atacama scientific use concerns selected environmental and biosignature questions. It is not ground truth for the selected Jezero terrain footprint.",
+      "evidence": {
+        "documented_analog_for": [
+          "mars"
+        ],
+        "dimension": "process",
+        "source_url": "https://science.nasa.gov/solar-system/analog-explorer/"
+      },
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/atacama.tif",
+      "crop_sha256": "6285e384ab79103abbe6966e40d8a8c387061938bb54fb55a3554aab804febf7",
+      "preview": "data/previews/atacama.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",-24.07,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-69.98,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -70.10597751,
+              -24.18551322
+            ],
+            [
+              -70.09115663,
+              -24.18552471
+            ],
+            [
+              -70.07633575,
+              -24.18553477
+            ],
+            [
+              -70.06151487,
+              -24.18554339
+            ],
+            [
+              -70.04669399,
+              -24.18555057
+            ],
+            [
+              -70.0318731,
+              -24.18555632
+            ],
+            [
+              -70.01705222,
+              -24.18556063
+            ],
+            [
+              -70.00223133,
+              -24.1855635
+            ],
+            [
+              -69.98741044,
+              -24.18556494
+            ],
+            [
+              -69.97258956,
+              -24.18556494
+            ],
+            [
+              -69.95776867,
+              -24.1855635
+            ],
+            [
+              -69.94294778,
+              -24.18556063
+            ],
+            [
+              -69.9281269,
+              -24.18555632
+            ],
+            [
+              -69.91330601,
+              -24.18555057
+            ],
+            [
+              -69.89848513,
+              -24.18554339
+            ],
+            [
+              -69.88366425,
+              -24.18553477
+            ],
+            [
+              -69.86884337,
+              -24.18552471
+            ],
+            [
+              -69.85402249,
+              -24.18551322
+            ],
+            [
+              -69.85403582,
+              -24.17191743
+            ],
+            [
+              -69.85404913,
+              -24.15832162
+            ],
+            [
+              -69.85406245,
+              -24.14472578
+            ],
+            [
+              -69.85407575,
+              -24.13112991
+            ],
+            [
+              -69.85408905,
+              -24.11753403
+            ],
+            [
+              -69.85410234,
+              -24.10393811
+            ],
+            [
+              -69.85411562,
+              -24.09034218
+            ],
+            [
+              -69.85412889,
+              -24.07674622
+            ],
+            [
+              -69.85414216,
+              -24.06315023
+            ],
+            [
+              -69.85415542,
+              -24.04955423
+            ],
+            [
+              -69.85416867,
+              -24.03595819
+            ],
+            [
+              -69.85418192,
+              -24.02236214
+            ],
+            [
+              -69.85419515,
+              -24.00876606
+            ],
+            [
+              -69.85420838,
+              -23.99516995
+            ],
+            [
+              -69.8542216,
+              -23.98157382
+            ],
+            [
+              -69.85423482,
+              -23.96797767
+            ],
+            [
+              -69.85424803,
+              -23.95438149
+            ],
+            [
+              -69.86904237,
+              -23.95439293
+            ],
+            [
+              -69.88383671,
+              -23.95440294
+            ],
+            [
+              -69.89863106,
+              -23.95441152
+            ],
+            [
+              -69.91342541,
+              -23.95441866
+            ],
+            [
+              -69.92821976,
+              -23.95442438
+            ],
+            [
+              -69.94301412,
+              -23.95442867
+            ],
+            [
+              -69.95780847,
+              -23.95443153
+            ],
+            [
+              -69.97260282,
+              -23.95443296
+            ],
+            [
+              -69.98739718,
+              -23.95443296
+            ],
+            [
+              -70.00219153,
+              -23.95443153
+            ],
+            [
+              -70.01698588,
+              -23.95442867
+            ],
+            [
+              -70.03178024,
+              -23.95442438
+            ],
+            [
+              -70.04657459,
+              -23.95441866
+            ],
+            [
+              -70.06136894,
+              -23.95441152
+            ],
+            [
+              -70.07616329,
+              -23.95440294
+            ],
+            [
+              -70.09095763,
+              -23.95439293
+            ],
+            [
+              -70.10575197,
+              -23.95438149
+            ],
+            [
+              -70.10576518,
+              -23.96797767
+            ],
+            [
+              -70.1057784,
+              -23.98157382
+            ],
+            [
+              -70.10579162,
+              -23.99516995
+            ],
+            [
+              -70.10580485,
+              -24.00876606
+            ],
+            [
+              -70.10581808,
+              -24.02236214
+            ],
+            [
+              -70.10583133,
+              -24.03595819
+            ],
+            [
+              -70.10584458,
+              -24.04955423
+            ],
+            [
+              -70.10585784,
+              -24.06315023
+            ],
+            [
+              -70.10587111,
+              -24.07674622
+            ],
+            [
+              -70.10588438,
+              -24.09034218
+            ],
+            [
+              -70.10589766,
+              -24.10393811
+            ],
+            [
+              -70.10591095,
+              -24.11753403
+            ],
+            [
+              -70.10592425,
+              -24.13112991
+            ],
+            [
+              -70.10593755,
+              -24.14472578
+            ],
+            [
+              -70.10595087,
+              -24.15832162
+            ],
+            [
+              -70.10596418,
+              -24.17191743
+            ],
+            [
+              -70.10597751,
+              -24.18551322
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -70.10597751,
+        -24.18556494,
+        -69.85402249,
+        -23.95438149
+      ],
+      "features": {
+        "slope_deg": 3.09152734,
+        "roughness_m": 130.74036629,
+        "relief_m": 508.99212814
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 6.28331914,
+      "min_elevation_m": 853.469,
+      "max_elevation_m": 1776.384,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.8642125,
+            "roughness_m": 107.42763438,
+            "relief_m": 457.50559709
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.78429394,
+          "min_elevation_m": 959.231,
+          "max_elevation_m": 1591.969
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.98809492,
+            "roughness_m": 158.11319427,
+            "relief_m": 591.03626263
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.95314735,
+          "min_elevation_m": 823.412,
+          "max_elevation_m": 2197.528
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 2.55468582,
+            "roughness_m": 125.74768967,
+            "relief_m": 499.9993796
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.48293205,
+          "min_elevation_m": 865.788,
+          "max_elevation_m": 1656.76
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 2.83601197,
+            "roughness_m": 122.68650488,
+            "relief_m": 512.21339555
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.16810394,
+          "min_elevation_m": 853.461,
+          "max_elevation_m": 1776.5
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 3.21512026,
+            "roughness_m": 133.4563746,
+            "relief_m": 502.31991128
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.14841949,
+          "min_elevation_m": 933.424,
+          "max_elevation_m": 1776.384
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 2.98765766,
+            "roughness_m": 125.28869637,
+            "relief_m": 484.88412082
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.23089834,
+          "min_elevation_m": 823.416,
+          "max_elevation_m": 1591.833
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 3.11266984,
+            "roughness_m": 169.49957186,
+            "relief_m": 618.21211671
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.93005989,
+          "min_elevation_m": 909.164,
+          "max_elevation_m": 2197.404
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "cima",
+      "name": "Cima Volcanic Field",
+      "lat": 35.2,
+      "lon": -115.75,
+      "type": "candidate",
+      "country": "United States",
+      "description": "Mojave volcanic cones, lava terrain and surrounding desert.",
+      "interpretation": "An exploratory terrain sample, included before scoring to compare landform variation.",
+      "exploration_use": "Compare regional terrain transitions relevant to field reconnaissance planning.",
+      "limitations": "A match in elevation descriptors would require independent geological and field validation before use as a target-specific analog.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/cima.tif",
+      "crop_sha256": "8af98d1a5a7fe075cbfa27b209f17e0aef7117b5b4b56880448171737231fbdb",
+      "preview": "data/previews/cima.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",35.2,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-115.75,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -115.89035979,
+              35.08454424
+            ],
+            [
+              -115.8738469,
+              35.08456227
+            ],
+            [
+              -115.85733399,
+              35.08457804
+            ],
+            [
+              -115.84082108,
+              35.08459155
+            ],
+            [
+              -115.82430816,
+              35.08460282
+            ],
+            [
+              -115.80779524,
+              35.08461183
+            ],
+            [
+              -115.79128232,
+              35.08461859
+            ],
+            [
+              -115.77476939,
+              35.08462309
+            ],
+            [
+              -115.75825646,
+              35.08462535
+            ],
+            [
+              -115.74174354,
+              35.08462535
+            ],
+            [
+              -115.72523061,
+              35.08462309
+            ],
+            [
+              -115.70871768,
+              35.08461859
+            ],
+            [
+              -115.69220476,
+              35.08461183
+            ],
+            [
+              -115.67569184,
+              35.08460282
+            ],
+            [
+              -115.65917892,
+              35.08459155
+            ],
+            [
+              -115.64266601,
+              35.08457804
+            ],
+            [
+              -115.6261531,
+              35.08456227
+            ],
+            [
+              -115.60964021,
+              35.08454424
+            ],
+            [
+              -115.60961693,
+              35.09811779
+            ],
+            [
+              -115.60959363,
+              35.11169131
+            ],
+            [
+              -115.60957033,
+              35.1252648
+            ],
+            [
+              -115.60954701,
+              35.13883825
+            ],
+            [
+              -115.60952368,
+              35.15241168
+            ],
+            [
+              -115.60950033,
+              35.16598507
+            ],
+            [
+              -115.60947697,
+              35.17955844
+            ],
+            [
+              -115.6094536,
+              35.19313177
+            ],
+            [
+              -115.60943022,
+              35.20670507
+            ],
+            [
+              -115.60940682,
+              35.22027835
+            ],
+            [
+              -115.60938341,
+              35.23385159
+            ],
+            [
+              -115.60935999,
+              35.2474248
+            ],
+            [
+              -115.60933655,
+              35.26099798
+            ],
+            [
+              -115.6093131,
+              35.27457113
+            ],
+            [
+              -115.60928964,
+              35.28814425
+            ],
+            [
+              -115.60926617,
+              35.30171734
+            ],
+            [
+              -115.60924268,
+              35.3152904
+            ],
+            [
+              -115.62580234,
+              35.31530851
+            ],
+            [
+              -115.64236202,
+              35.31532435
+            ],
+            [
+              -115.6589217,
+              35.31533793
+            ],
+            [
+              -115.67548138,
+              35.31534925
+            ],
+            [
+              -115.69204107,
+              35.31535831
+            ],
+            [
+              -115.70860076,
+              35.3153651
+            ],
+            [
+              -115.72516046,
+              35.31536962
+            ],
+            [
+              -115.74172015,
+              35.31537189
+            ],
+            [
+              -115.75827985,
+              35.31537189
+            ],
+            [
+              -115.77483954,
+              35.31536962
+            ],
+            [
+              -115.79139924,
+              35.3153651
+            ],
+            [
+              -115.80795893,
+              35.31535831
+            ],
+            [
+              -115.82451862,
+              35.31534925
+            ],
+            [
+              -115.8410783,
+              35.31533793
+            ],
+            [
+              -115.85763798,
+              35.31532435
+            ],
+            [
+              -115.87419766,
+              35.31530851
+            ],
+            [
+              -115.89075732,
+              35.3152904
+            ],
+            [
+              -115.89073383,
+              35.30171734
+            ],
+            [
+              -115.89071036,
+              35.28814425
+            ],
+            [
+              -115.8906869,
+              35.27457113
+            ],
+            [
+              -115.89066345,
+              35.26099798
+            ],
+            [
+              -115.89064001,
+              35.2474248
+            ],
+            [
+              -115.89061659,
+              35.23385159
+            ],
+            [
+              -115.89059318,
+              35.22027835
+            ],
+            [
+              -115.89056978,
+              35.20670507
+            ],
+            [
+              -115.8905464,
+              35.19313177
+            ],
+            [
+              -115.89052303,
+              35.17955844
+            ],
+            [
+              -115.89049967,
+              35.16598507
+            ],
+            [
+              -115.89047632,
+              35.15241168
+            ],
+            [
+              -115.89045299,
+              35.13883825
+            ],
+            [
+              -115.89042967,
+              35.1252648
+            ],
+            [
+              -115.89040637,
+              35.11169131
+            ],
+            [
+              -115.89038307,
+              35.09811779
+            ],
+            [
+              -115.89035979,
+              35.08454424
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -115.89075732,
+        35.08454424,
+        -115.60924268,
+        35.31537189
+      ],
+      "features": {
+        "slope_deg": 2.55529881,
+        "roughness_m": 132.6449051,
+        "relief_m": 708.83823054
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 4.49710004,
+      "min_elevation_m": 508.128,
+      "max_elevation_m": 1611.692,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.36530548,
+            "roughness_m": 81.68068559,
+            "relief_m": 570.92454022
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 3.85553545,
+          "min_elevation_m": 734.781,
+          "max_elevation_m": 1430.079
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.60600562,
+            "roughness_m": 159.31139871,
+            "relief_m": 923.39561002
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.91350352,
+          "min_elevation_m": 418.798,
+          "max_elevation_m": 1734.078
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 2.40244857,
+            "roughness_m": 130.16819978,
+            "relief_m": 696.14043819
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 3.51592685,
+          "min_elevation_m": 544.905,
+          "max_elevation_m": 1587.676
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 2.54602717,
+            "roughness_m": 139.73765147,
+            "relief_m": 707.5726532
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.17721438,
+          "min_elevation_m": 734.781,
+          "max_elevation_m": 1734.076
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 2.5504099,
+            "roughness_m": 114.25788797,
+            "relief_m": 830.50851335
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.07876311,
+          "min_elevation_m": 418.798,
+          "max_elevation_m": 1430.079
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 2.47154705,
+            "roughness_m": 109.37456982,
+            "relief_m": 704.76954661
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.09070879,
+          "min_elevation_m": 612.815,
+          "max_elevation_m": 1611.692
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 2.61603663,
+            "roughness_m": 145.98345627,
+            "relief_m": 714.72977225
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.88830855,
+          "min_elevation_m": 502.736,
+          "max_elevation_m": 1611.692
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "pinacate",
+      "name": "El Pinacate",
+      "lat": 31.77,
+      "lon": -113.5,
+      "type": "candidate",
+      "country": "Mexico",
+      "description": "Volcanic terrain within the Sonoran Desert.",
+      "interpretation": "An exploratory volcanic and arid terrain comparison.",
+      "exploration_use": "Study the terrain context of a field geology and observation campaign.",
+      "limitations": "The analysis evaluates regional morphology only. Material identity and accessible field conditions need separate evidence.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/pinacate.tif",
+      "crop_sha256": "42a5ad15c25324703eee93ef79cd262e02a8cd7661f886d1f875afb262b3a819",
+      "preview": "data/previews/pinacate.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",31.77,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-113.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -113.63495589,
+              31.65449024
+            ],
+            [
+              -113.61907874,
+              31.65450608
+            ],
+            [
+              -113.60320158,
+              31.65451993
+            ],
+            [
+              -113.58732442,
+              31.65453181
+            ],
+            [
+              -113.57144726,
+              31.6545417
+            ],
+            [
+              -113.5555701,
+              31.65454962
+            ],
+            [
+              -113.53969293,
+              31.65455556
+            ],
+            [
+              -113.52381576,
+              31.65455952
+            ],
+            [
+              -113.50793859,
+              31.6545615
+            ],
+            [
+              -113.49206141,
+              31.6545615
+            ],
+            [
+              -113.47618424,
+              31.65455952
+            ],
+            [
+              -113.46030707,
+              31.65455556
+            ],
+            [
+              -113.4444299,
+              31.65454962
+            ],
+            [
+              -113.42855274,
+              31.6545417
+            ],
+            [
+              -113.41267558,
+              31.65453181
+            ],
+            [
+              -113.39679842,
+              31.65451993
+            ],
+            [
+              -113.38092126,
+              31.65450608
+            ],
+            [
+              -113.36504411,
+              31.65449024
+            ],
+            [
+              -113.36502446,
+              31.6680713
+            ],
+            [
+              -113.3650048,
+              31.68165233
+            ],
+            [
+              -113.36498512,
+              31.69523334
+            ],
+            [
+              -113.36496544,
+              31.70881431
+            ],
+            [
+              -113.36494574,
+              31.72239525
+            ],
+            [
+              -113.36492603,
+              31.73597617
+            ],
+            [
+              -113.36490632,
+              31.74955706
+            ],
+            [
+              -113.36488659,
+              31.76313791
+            ],
+            [
+              -113.36486685,
+              31.77671874
+            ],
+            [
+              -113.3648471,
+              31.79029954
+            ],
+            [
+              -113.36482734,
+              31.80388031
+            ],
+            [
+              -113.36480757,
+              31.81746105
+            ],
+            [
+              -113.36478778,
+              31.83104177
+            ],
+            [
+              -113.36476799,
+              31.84462245
+            ],
+            [
+              -113.36474819,
+              31.8582031
+            ],
+            [
+              -113.36472837,
+              31.87178373
+            ],
+            [
+              -113.36470855,
+              31.88536433
+            ],
+            [
+              -113.38062517,
+              31.88538023
+            ],
+            [
+              -113.39654181,
+              31.88539415
+            ],
+            [
+              -113.41245845,
+              31.88540608
+            ],
+            [
+              -113.42837509,
+              31.88541603
+            ],
+            [
+              -113.44429173,
+              31.88542398
+            ],
+            [
+              -113.46020838,
+              31.88542995
+            ],
+            [
+              -113.47612503,
+              31.88543392
+            ],
+            [
+              -113.49204168,
+              31.88543591
+            ],
+            [
+              -113.50795832,
+              31.88543591
+            ],
+            [
+              -113.52387497,
+              31.88543392
+            ],
+            [
+              -113.53979162,
+              31.88542995
+            ],
+            [
+              -113.55570827,
+              31.88542398
+            ],
+            [
+              -113.57162491,
+              31.88541603
+            ],
+            [
+              -113.58754155,
+              31.88540608
+            ],
+            [
+              -113.60345819,
+              31.88539415
+            ],
+            [
+              -113.61937483,
+              31.88538023
+            ],
+            [
+              -113.63529145,
+              31.88536433
+            ],
+            [
+              -113.63527163,
+              31.87178373
+            ],
+            [
+              -113.63525181,
+              31.8582031
+            ],
+            [
+              -113.63523201,
+              31.84462245
+            ],
+            [
+              -113.63521222,
+              31.83104177
+            ],
+            [
+              -113.63519243,
+              31.81746105
+            ],
+            [
+              -113.63517266,
+              31.80388031
+            ],
+            [
+              -113.6351529,
+              31.79029954
+            ],
+            [
+              -113.63513315,
+              31.77671874
+            ],
+            [
+              -113.63511341,
+              31.76313791
+            ],
+            [
+              -113.63509368,
+              31.74955706
+            ],
+            [
+              -113.63507397,
+              31.73597617
+            ],
+            [
+              -113.63505426,
+              31.72239525
+            ],
+            [
+              -113.63503456,
+              31.70881431
+            ],
+            [
+              -113.63501488,
+              31.69523334
+            ],
+            [
+              -113.6349952,
+              31.68165233
+            ],
+            [
+              -113.63497554,
+              31.6680713
+            ],
+            [
+              -113.63495589,
+              31.65449024
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -113.63529145,
+        31.65449024,
+        -113.36470855,
+        31.88543591
+      ],
+      "features": {
+        "slope_deg": 2.17609346,
+        "roughness_m": 171.18729085,
+        "relief_m": 590.9615573
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 5.68244205,
+      "min_elevation_m": 86.269,
+      "max_elevation_m": 1041.159,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 3.34926324,
+            "roughness_m": 180.63545932,
+            "relief_m": 631.38225662
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 6.80740712,
+          "min_elevation_m": 109.286,
+          "max_elevation_m": 1041.153
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 1.43726235,
+            "roughness_m": 156.91736771,
+            "relief_m": 533.20171512
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.5184187,
+          "min_elevation_m": 39.766,
+          "max_elevation_m": 1041.165
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 2.4306798,
+            "roughness_m": 169.55048327,
+            "relief_m": 592.88770857
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.41080388,
+          "min_elevation_m": 90.344,
+          "max_elevation_m": 975.971
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 2.07061437,
+            "roughness_m": 158.63006398,
+            "relief_m": 583.52476358
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.68197296,
+          "min_elevation_m": 104.654,
+          "max_elevation_m": 1041.173
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 2.15642669,
+            "roughness_m": 164.37896496,
+            "relief_m": 617.89942695
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.67714372,
+          "min_elevation_m": 67.875,
+          "max_elevation_m": 1041.22
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 2.13304678,
+            "roughness_m": 170.76343183,
+            "relief_m": 573.31577165
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.68244205,
+          "min_elevation_m": 86.269,
+          "max_elevation_m": 1041.159
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 2.03351523,
+            "roughness_m": 162.62451697,
+            "relief_m": 603.52191123
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.68244205,
+          "min_elevation_m": 78.686,
+          "max_elevation_m": 1041.159
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "wadi-rum",
+      "name": "Wadi Rum",
+      "lat": 29.55,
+      "lon": 35.42,
+      "type": "candidate",
+      "country": "Jordan",
+      "description": "Desert valleys and steep rock massifs.",
+      "interpretation": "An exploratory desert relief comparison with no asserted target-specific analog status.",
+      "exploration_use": "Regional planning between low-relief terrain and steep landform margins.",
+      "limitations": "Sedimentary rock, erosion, gravity and atmosphere differ from the lunar reference. Similar geometry alone does not imply matching formation processes.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/wadi-rum.tif",
+      "crop_sha256": "f1fda81349f5ff09f370f964e4f99e4b4a1471d9221bfb4da1d9d6d095d3e945",
+      "preview": "data/previews/wadi-rum.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",29.55,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",35.42,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.28808028,
+              29.43445683
+            ],
+            [
+              35.30360023,
+              29.43447134
+            ],
+            [
+              35.31912019,
+              29.43448402
+            ],
+            [
+              35.33464016,
+              29.4344949
+            ],
+            [
+              35.35016013,
+              29.43450397
+            ],
+            [
+              35.36568009,
+              29.43451122
+            ],
+            [
+              35.38120007,
+              29.43451665
+            ],
+            [
+              35.39672004,
+              29.43452028
+            ],
+            [
+              35.41224001,
+              29.43452209
+            ],
+            [
+              35.42775999,
+              29.43452209
+            ],
+            [
+              35.44327996,
+              29.43452028
+            ],
+            [
+              35.45879993,
+              29.43451665
+            ],
+            [
+              35.47431991,
+              29.43451122
+            ],
+            [
+              35.48983987,
+              29.43450397
+            ],
+            [
+              35.50535984,
+              29.4344949
+            ],
+            [
+              35.52087981,
+              29.43448402
+            ],
+            [
+              35.53639977,
+              29.43447134
+            ],
+            [
+              35.55191972,
+              29.43445683
+            ],
+            [
+              35.55193731,
+              29.44804253
+            ],
+            [
+              35.55195491,
+              29.4616282
+            ],
+            [
+              35.55197251,
+              29.47521384
+            ],
+            [
+              35.55199013,
+              29.48879945
+            ],
+            [
+              35.55200775,
+              29.50238503
+            ],
+            [
+              35.55202538,
+              29.51597059
+            ],
+            [
+              35.55204303,
+              29.52955612
+            ],
+            [
+              35.55206068,
+              29.54314162
+            ],
+            [
+              35.55207835,
+              29.5567271
+            ],
+            [
+              35.55209602,
+              29.57031254
+            ],
+            [
+              35.5521137,
+              29.58389796
+            ],
+            [
+              35.55213139,
+              29.59748335
+            ],
+            [
+              35.5521491,
+              29.61106871
+            ],
+            [
+              35.55216681,
+              29.62465405
+            ],
+            [
+              35.55218453,
+              29.63823935
+            ],
+            [
+              35.55220226,
+              29.65182463
+            ],
+            [
+              35.55222,
+              29.66540988
+            ],
+            [
+              35.53666472,
+              29.66542445
+            ],
+            [
+              35.52110943,
+              29.6654372
+            ],
+            [
+              35.50555414,
+              29.66544813
+            ],
+            [
+              35.48999885,
+              29.66545723
+            ],
+            [
+              35.47444355,
+              29.66546452
+            ],
+            [
+              35.45888825,
+              29.66546998
+            ],
+            [
+              35.44333295,
+              29.66547362
+            ],
+            [
+              35.42777765,
+              29.66547544
+            ],
+            [
+              35.41222235,
+              29.66547544
+            ],
+            [
+              35.39666705,
+              29.66547362
+            ],
+            [
+              35.38111175,
+              29.66546998
+            ],
+            [
+              35.36555645,
+              29.66546452
+            ],
+            [
+              35.35000115,
+              29.66545723
+            ],
+            [
+              35.33444586,
+              29.66544813
+            ],
+            [
+              35.31889057,
+              29.6654372
+            ],
+            [
+              35.30333528,
+              29.66542445
+            ],
+            [
+              35.28778,
+              29.66540988
+            ],
+            [
+              35.28779774,
+              29.65182463
+            ],
+            [
+              35.28781547,
+              29.63823935
+            ],
+            [
+              35.28783319,
+              29.62465405
+            ],
+            [
+              35.2878509,
+              29.61106871
+            ],
+            [
+              35.28786861,
+              29.59748335
+            ],
+            [
+              35.2878863,
+              29.58389796
+            ],
+            [
+              35.28790398,
+              29.57031254
+            ],
+            [
+              35.28792165,
+              29.5567271
+            ],
+            [
+              35.28793932,
+              29.54314162
+            ],
+            [
+              35.28795697,
+              29.52955612
+            ],
+            [
+              35.28797462,
+              29.51597059
+            ],
+            [
+              35.28799225,
+              29.50238503
+            ],
+            [
+              35.28800987,
+              29.48879945
+            ],
+            [
+              35.28802749,
+              29.47521384
+            ],
+            [
+              35.28804509,
+              29.4616282
+            ],
+            [
+              35.28806269,
+              29.44804253
+            ],
+            [
+              35.28808028,
+              29.43445683
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        35.28778,
+        29.43445683,
+        35.55222,
+        29.66547544
+      ],
+      "features": {
+        "slope_deg": 3.50383134,
+        "roughness_m": 126.56368466,
+        "relief_m": 476.45947149
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 9.44167397,
+      "min_elevation_m": 785.42,
+      "max_elevation_m": 1611.58,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 4.07229842,
+            "roughness_m": 125.69425083,
+            "relief_m": 433.82173984
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 12.45388041,
+          "min_elevation_m": 792.297,
+          "max_elevation_m": 1611.599
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 3.19716451,
+            "roughness_m": 124.14720581,
+            "relief_m": 500.76102117
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 9.0857204,
+          "min_elevation_m": 735.947,
+          "max_elevation_m": 1611.581
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 2.23709518,
+            "roughness_m": 115.5974216,
+            "relief_m": 416.73731405
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 4.87654997,
+          "min_elevation_m": 791.707,
+          "max_elevation_m": 1565.163
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 3.65879359,
+            "roughness_m": 125.85732504,
+            "relief_m": 491.62752614
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 10.22366595,
+          "min_elevation_m": 785.418,
+          "max_elevation_m": 1611.585
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 3.28839868,
+            "roughness_m": 120.54159093,
+            "relief_m": 411.44561616
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 9.03816605,
+          "min_elevation_m": 785.418,
+          "max_elevation_m": 1611.578
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 3.38007455,
+            "roughness_m": 122.20998926,
+            "relief_m": 441.4540434
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 9.28959411,
+          "min_elevation_m": 779.251,
+          "max_elevation_m": 1611.58
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 3.28676039,
+            "roughness_m": 125.6961169,
+            "relief_m": 464.36024982
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 9.44167397,
+          "min_elevation_m": 790.977,
+          "max_elevation_m": 1611.58
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "qaidam",
+      "name": "Qaidam Basin",
+      "lat": 38.5,
+      "lon": 93.3,
+      "type": "candidate",
+      "country": "China",
+      "description": "An exposed basin-margin terrain sample in the Qaidam region.",
+      "interpretation": "A fixed exploratory basin sample, scored from its actual elevation measurements.",
+      "exploration_use": "Examine regional basin and surrounding relief for remote field campaign design.",
+      "limitations": "A regional name covers heterogeneous geology. Claims apply only to the displayed window and the measured scale.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/qaidam.tif",
+      "crop_sha256": "ae7d4942488667777ac376849de71467b4746caa52cc3f3cdaf017c7d6579443",
+      "preview": "data/previews/qaidam.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",38.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",93.3,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.15349963,
+              38.38459804
+            ],
+            [
+              93.17073494,
+              38.38461835
+            ],
+            [
+              93.18797027,
+              38.38463612
+            ],
+            [
+              93.2052056,
+              38.38465135
+            ],
+            [
+              93.22244093,
+              38.38466404
+            ],
+            [
+              93.23967628,
+              38.38467419
+            ],
+            [
+              93.25691162,
+              38.38468181
+            ],
+            [
+              93.27414697,
+              38.38468688
+            ],
+            [
+              93.29138232,
+              38.38468942
+            ],
+            [
+              93.30861768,
+              38.38468942
+            ],
+            [
+              93.32585303,
+              38.38468688
+            ],
+            [
+              93.34308838,
+              38.38468181
+            ],
+            [
+              93.36032372,
+              38.38467419
+            ],
+            [
+              93.37755907,
+              38.38466404
+            ],
+            [
+              93.3947944,
+              38.38465135
+            ],
+            [
+              93.41202973,
+              38.38463612
+            ],
+            [
+              93.42926506,
+              38.38461835
+            ],
+            [
+              93.44650037,
+              38.38459804
+            ],
+            [
+              93.44652776,
+              38.39816405
+            ],
+            [
+              93.44655518,
+              38.41173002
+            ],
+            [
+              93.4465826,
+              38.42529596
+            ],
+            [
+              93.44661004,
+              38.43886188
+            ],
+            [
+              93.4466375,
+              38.45242775
+            ],
+            [
+              93.44666498,
+              38.4659936
+            ],
+            [
+              93.44669247,
+              38.47955942
+            ],
+            [
+              93.44671997,
+              38.4931252
+            ],
+            [
+              93.44674749,
+              38.50669096
+            ],
+            [
+              93.44677503,
+              38.52025668
+            ],
+            [
+              93.44680258,
+              38.53382237
+            ],
+            [
+              93.44683015,
+              38.54738803
+            ],
+            [
+              93.44685774,
+              38.56095365
+            ],
+            [
+              93.44688534,
+              38.57451925
+            ],
+            [
+              93.44691295,
+              38.58808481
+            ],
+            [
+              93.44694058,
+              38.60165035
+            ],
+            [
+              93.44696823,
+              38.61521585
+            ],
+            [
+              93.42967788,
+              38.61523625
+            ],
+            [
+              93.41238751,
+              38.61525411
+            ],
+            [
+              93.39509714,
+              38.61526941
+            ],
+            [
+              93.37780676,
+              38.61528216
+            ],
+            [
+              93.36051637,
+              38.61529236
+            ],
+            [
+              93.34322598,
+              38.61530002
+            ],
+            [
+              93.32593559,
+              38.61530512
+            ],
+            [
+              93.3086452,
+              38.61530767
+            ],
+            [
+              93.2913548,
+              38.61530767
+            ],
+            [
+              93.27406441,
+              38.61530512
+            ],
+            [
+              93.25677402,
+              38.61530002
+            ],
+            [
+              93.23948363,
+              38.61529236
+            ],
+            [
+              93.22219324,
+              38.61528216
+            ],
+            [
+              93.20490286,
+              38.61526941
+            ],
+            [
+              93.18761249,
+              38.61525411
+            ],
+            [
+              93.17032212,
+              38.61523625
+            ],
+            [
+              93.15303177,
+              38.61521585
+            ],
+            [
+              93.15305942,
+              38.60165035
+            ],
+            [
+              93.15308705,
+              38.58808481
+            ],
+            [
+              93.15311466,
+              38.57451925
+            ],
+            [
+              93.15314226,
+              38.56095365
+            ],
+            [
+              93.15316985,
+              38.54738803
+            ],
+            [
+              93.15319742,
+              38.53382237
+            ],
+            [
+              93.15322497,
+              38.52025668
+            ],
+            [
+              93.15325251,
+              38.50669096
+            ],
+            [
+              93.15328003,
+              38.4931252
+            ],
+            [
+              93.15330753,
+              38.47955942
+            ],
+            [
+              93.15333502,
+              38.4659936
+            ],
+            [
+              93.1533625,
+              38.45242775
+            ],
+            [
+              93.15338996,
+              38.43886188
+            ],
+            [
+              93.1534174,
+              38.42529596
+            ],
+            [
+              93.15344482,
+              38.41173002
+            ],
+            [
+              93.15347224,
+              38.39816405
+            ],
+            [
+              93.15349963,
+              38.38459804
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        93.15303177,
+        38.38459804,
+        93.44696823,
+        38.61530767
+      ],
+      "features": {
+        "slope_deg": 0.1465351,
+        "roughness_m": 18.89506205,
+        "relief_m": 67.26141208
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 1.22247646,
+      "min_elevation_m": 2740.837,
+      "max_elevation_m": 2922.86,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.1178438,
+            "roughness_m": 13.47799941,
+            "relief_m": 48.14031428
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.04657201,
+          "min_elevation_m": 2741.408,
+          "max_elevation_m": 2855.44
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.20646853,
+            "roughness_m": 21.92680074,
+            "relief_m": 74.91625326
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.20906065,
+          "min_elevation_m": 2730.39,
+          "max_elevation_m": 2926.867
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 0.15074462,
+            "roughness_m": 17.83890637,
+            "relief_m": 66.26943493
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.79342143,
+          "min_elevation_m": 2742.858,
+          "max_elevation_m": 2897.545
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 0.28705864,
+            "roughness_m": 21.86398274,
+            "relief_m": 70.98556306
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.35659477,
+          "min_elevation_m": 2730.39,
+          "max_elevation_m": 2922.72
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 0.12292415,
+            "roughness_m": 15.71402124,
+            "relief_m": 64.11547427
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.05786936,
+          "min_elevation_m": 2736.004,
+          "max_elevation_m": 2855.44
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 0.12422275,
+            "roughness_m": 17.68567999,
+            "relief_m": 58.9043671
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.06234243,
+          "min_elevation_m": 2740.837,
+          "max_elevation_m": 2922.86
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 0.23264678,
+            "roughness_m": 19.94553206,
+            "relief_m": 69.07882109
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.20358264,
+          "min_elevation_m": 2740.837,
+          "max_elevation_m": 2922.86
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "tibesti",
+      "name": "Tibesti Volcanic Terrain",
+      "lat": 21.33,
+      "lon": 17.53,
+      "type": "candidate",
+      "country": "Chad",
+      "description": "Volcanic highland terrain in the Tibesti region.",
+      "interpretation": "An exploratory high-relief sample that can expose differences between volcanic and cratered planetary terrain.",
+      "exploration_use": "Compare regional relief requirements for reconnaissance and communication studies.",
+      "limitations": "Field access, material properties and current conditions were not evaluated. A high terrain score would be a candidate for further study.",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/tibesti.tif",
+      "crop_sha256": "4b7e2c65de6555dcbc8b32fba9e77d8fa6cd3b8617916902800876a5d44f01a2",
+      "preview": "data/previews/tibesti.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",21.33,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",17.53,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.40671123,
+              21.21434851
+            ],
+            [
+              17.42121579,
+              21.21435851
+            ],
+            [
+              17.43572035,
+              21.21436726
+            ],
+            [
+              17.45022491,
+              21.21437476
+            ],
+            [
+              17.46472947,
+              21.21438101
+            ],
+            [
+              17.47923403,
+              21.21438602
+            ],
+            [
+              17.49373859,
+              21.21438977
+            ],
+            [
+              17.50824315,
+              21.21439227
+            ],
+            [
+              17.52274772,
+              21.21439352
+            ],
+            [
+              17.53725228,
+              21.21439352
+            ],
+            [
+              17.55175685,
+              21.21439227
+            ],
+            [
+              17.56626141,
+              21.21438977
+            ],
+            [
+              17.58076597,
+              21.21438602
+            ],
+            [
+              17.59527053,
+              21.21438101
+            ],
+            [
+              17.60977509,
+              21.21437476
+            ],
+            [
+              17.62427965,
+              21.21436726
+            ],
+            [
+              17.63878421,
+              21.21435851
+            ],
+            [
+              17.65328877,
+              21.21434851
+            ],
+            [
+              17.65330008,
+              21.22794932
+            ],
+            [
+              17.65331141,
+              21.24155011
+            ],
+            [
+              17.65332274,
+              21.25515088
+            ],
+            [
+              17.65333407,
+              21.26875163
+            ],
+            [
+              17.65334542,
+              21.28235236
+            ],
+            [
+              17.65335677,
+              21.29595306
+            ],
+            [
+              17.65336813,
+              21.30955374
+            ],
+            [
+              17.65337949,
+              21.3231544
+            ],
+            [
+              17.65339086,
+              21.33675504
+            ],
+            [
+              17.65340224,
+              21.35035565
+            ],
+            [
+              17.65341362,
+              21.36395625
+            ],
+            [
+              17.65342501,
+              21.37755682
+            ],
+            [
+              17.65343641,
+              21.39115737
+            ],
+            [
+              17.65344781,
+              21.4047579
+            ],
+            [
+              17.65345922,
+              21.4183584
+            ],
+            [
+              17.65347064,
+              21.43195889
+            ],
+            [
+              17.65348206,
+              21.44555935
+            ],
+            [
+              17.63895477,
+              21.4455694
+            ],
+            [
+              17.62442747,
+              21.4455782
+            ],
+            [
+              17.60990017,
+              21.44558573
+            ],
+            [
+              17.59537287,
+              21.44559202
+            ],
+            [
+              17.58084556,
+              21.44559704
+            ],
+            [
+              17.56631826,
+              21.44560081
+            ],
+            [
+              17.55179096,
+              21.44560332
+            ],
+            [
+              17.53726365,
+              21.44560458
+            ],
+            [
+              17.52273635,
+              21.44560458
+            ],
+            [
+              17.50820904,
+              21.44560332
+            ],
+            [
+              17.49368174,
+              21.44560081
+            ],
+            [
+              17.47915444,
+              21.44559704
+            ],
+            [
+              17.46462713,
+              21.44559202
+            ],
+            [
+              17.45009983,
+              21.44558573
+            ],
+            [
+              17.43557253,
+              21.4455782
+            ],
+            [
+              17.42104523,
+              21.4455694
+            ],
+            [
+              17.40651794,
+              21.44555935
+            ],
+            [
+              17.40652936,
+              21.43195889
+            ],
+            [
+              17.40654078,
+              21.4183584
+            ],
+            [
+              17.40655219,
+              21.4047579
+            ],
+            [
+              17.40656359,
+              21.39115737
+            ],
+            [
+              17.40657499,
+              21.37755682
+            ],
+            [
+              17.40658638,
+              21.36395625
+            ],
+            [
+              17.40659776,
+              21.35035565
+            ],
+            [
+              17.40660914,
+              21.33675504
+            ],
+            [
+              17.40662051,
+              21.3231544
+            ],
+            [
+              17.40663187,
+              21.30955374
+            ],
+            [
+              17.40664323,
+              21.29595306
+            ],
+            [
+              17.40665458,
+              21.28235236
+            ],
+            [
+              17.40666593,
+              21.26875163
+            ],
+            [
+              17.40667726,
+              21.25515088
+            ],
+            [
+              17.40668859,
+              21.24155011
+            ],
+            [
+              17.40669992,
+              21.22794932
+            ],
+            [
+              17.40671123,
+              21.21434851
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        17.40651794,
+        21.21434851,
+        17.65348206,
+        21.44560458
+      ],
+      "features": {
+        "slope_deg": 2.89841067,
+        "roughness_m": 105.29061517,
+        "relief_m": 415.61411039
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 5.45218455,
+      "min_elevation_m": 1170.015,
+      "max_elevation_m": 1948.732,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 3.18742787,
+            "roughness_m": 86.419486,
+            "relief_m": 357.36302328
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.70885521,
+          "min_elevation_m": 1227.907,
+          "max_elevation_m": 1853.94
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 2.75271073,
+            "roughness_m": 125.9638523,
+            "relief_m": 481.19317404
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.57627246,
+          "min_elevation_m": 1100.509,
+          "max_elevation_m": 1993.66
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 1.81552782,
+            "roughness_m": 100.71020015,
+            "relief_m": 407.14411682
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 3.12159479,
+          "min_elevation_m": 1177.36,
+          "max_elevation_m": 1927.761
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 2.90041549,
+            "roughness_m": 96.72016229,
+            "relief_m": 417.81898072
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.42156844,
+          "min_elevation_m": 1100.509,
+          "max_elevation_m": 1853.922
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 2.85863622,
+            "roughness_m": 111.10252617,
+            "relief_m": 449.68160033
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.73032135,
+          "min_elevation_m": 1195.617,
+          "max_elevation_m": 1948.673
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 3.04746924,
+            "roughness_m": 107.6076716,
+            "relief_m": 460.20948783
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.71198405,
+          "min_elevation_m": 1132.951,
+          "max_elevation_m": 1993.887
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 2.74116673,
+            "roughness_m": 97.83201633,
+            "relief_m": 367.12848977
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 5.18259006,
+          "min_elevation_m": 1170.015,
+          "max_elevation_m": 1853.946
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "aden",
+      "name": "Aden Crater Region",
+      "lat": 31.85,
+      "lon": -106.97,
+      "type": "candidate",
+      "country": "United States",
+      "description": "Volcanic and desert terrain in southern New Mexico.",
+      "interpretation": "An exploratory volcanic terrain sample within the fixed catalogue.",
+      "exploration_use": "Compare terrain variation relevant to geological field observation procedures.",
+      "limitations": "NASA documents Aden Crater as a volcanic analog for Venus. This project independently tests only its measured terrain against the selected Moon and Mars windows.",
+      "evidence": {
+        "documented_analog_for": [
+          "venus"
+        ],
+        "dimension": "geology",
+        "source_url": "https://science.nasa.gov/solar-system/analog-explorer/"
+      },
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/aden.tif",
+      "crop_sha256": "c5df69c9d389490b0a709e289ffbc090d7baa5bb08e1674dd835a350dd4b3f60",
+      "preview": "data/previews/aden.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",31.85,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-106.97,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -107.10507173,
+              31.73449147
+            ],
+            [
+              -107.08918095,
+              31.73450735
+            ],
+            [
+              -107.07329017,
+              31.73452125
+            ],
+            [
+              -107.05739938,
+              31.73453317
+            ],
+            [
+              -107.04150859,
+              31.73454309
+            ],
+            [
+              -107.02561779,
+              31.73455104
+            ],
+            [
+              -107.009727,
+              31.73455699
+            ],
+            [
+              -106.9938362,
+              31.73456096
+            ],
+            [
+              -106.9779454,
+              31.73456295
+            ],
+            [
+              -106.9620546,
+              31.73456295
+            ],
+            [
+              -106.9461638,
+              31.73456096
+            ],
+            [
+              -106.930273,
+              31.73455699
+            ],
+            [
+              -106.91438221,
+              31.73455104
+            ],
+            [
+              -106.89849141,
+              31.73454309
+            ],
+            [
+              -106.88260062,
+              31.73453317
+            ],
+            [
+              -106.86670983,
+              31.73452125
+            ],
+            [
+              -106.85081905,
+              31.73450735
+            ],
+            [
+              -106.83492827,
+              31.73449147
+            ],
+            [
+              -106.83490854,
+              31.74807236
+            ],
+            [
+              -106.8348888,
+              31.76165322
+            ],
+            [
+              -106.83486904,
+              31.77523405
+            ],
+            [
+              -106.83484928,
+              31.78881486
+            ],
+            [
+              -106.83482951,
+              31.80239563
+            ],
+            [
+              -106.83480972,
+              31.81597637
+            ],
+            [
+              -106.83478993,
+              31.82955709
+            ],
+            [
+              -106.83477012,
+              31.84313778
+            ],
+            [
+              -106.8347503,
+              31.85671843
+            ],
+            [
+              -106.83473047,
+              31.87029906
+            ],
+            [
+              -106.83471063,
+              31.88387966
+            ],
+            [
+              -106.83469078,
+              31.89746023
+            ],
+            [
+              -106.83467092,
+              31.91104077
+            ],
+            [
+              -106.83465105,
+              31.92462129
+            ],
+            [
+              -106.83463117,
+              31.93820177
+            ],
+            [
+              -106.83461127,
+              31.95178222
+            ],
+            [
+              -106.83459137,
+              31.96536265
+            ],
+            [
+              -106.85052178,
+              31.96537861
+            ],
+            [
+              -106.8664522,
+              31.96539257
+            ],
+            [
+              -106.88238262,
+              31.96540454
+            ],
+            [
+              -106.89831305,
+              31.96541451
+            ],
+            [
+              -106.91424348,
+              31.96542249
+            ],
+            [
+              -106.93017391,
+              31.96542847
+            ],
+            [
+              -106.94610435,
+              31.96543246
+            ],
+            [
+              -106.96203478,
+              31.96543446
+            ],
+            [
+              -106.97796522,
+              31.96543446
+            ],
+            [
+              -106.99389565,
+              31.96543246
+            ],
+            [
+              -107.00982609,
+              31.96542847
+            ],
+            [
+              -107.02575652,
+              31.96542249
+            ],
+            [
+              -107.04168695,
+              31.96541451
+            ],
+            [
+              -107.05761738,
+              31.96540454
+            ],
+            [
+              -107.0735478,
+              31.96539257
+            ],
+            [
+              -107.08947822,
+              31.96537861
+            ],
+            [
+              -107.10540863,
+              31.96536265
+            ],
+            [
+              -107.10538873,
+              31.95178222
+            ],
+            [
+              -107.10536883,
+              31.93820177
+            ],
+            [
+              -107.10534895,
+              31.92462129
+            ],
+            [
+              -107.10532908,
+              31.91104077
+            ],
+            [
+              -107.10530922,
+              31.89746023
+            ],
+            [
+              -107.10528937,
+              31.88387966
+            ],
+            [
+              -107.10526953,
+              31.87029906
+            ],
+            [
+              -107.1052497,
+              31.85671843
+            ],
+            [
+              -107.10522988,
+              31.84313778
+            ],
+            [
+              -107.10521007,
+              31.82955709
+            ],
+            [
+              -107.10519028,
+              31.81597637
+            ],
+            [
+              -107.10517049,
+              31.80239563
+            ],
+            [
+              -107.10515072,
+              31.78881486
+            ],
+            [
+              -107.10513096,
+              31.77523405
+            ],
+            [
+              -107.1051112,
+              31.76165322
+            ],
+            [
+              -107.10509146,
+              31.74807236
+            ],
+            [
+              -107.10507173,
+              31.73449147
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -107.10540863,
+        31.73449147,
+        -106.83459137,
+        31.96543446
+      ],
+      "features": {
+        "slope_deg": 0.27802997,
+        "roughness_m": 39.96469621,
+        "relief_m": 121.08387829
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 2.04544466,
+      "min_elevation_m": 1221.888,
+      "max_elevation_m": 1654.222,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.34596248,
+            "roughness_m": 39.14404003,
+            "relief_m": 121.12213239
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 2.4967146,
+          "min_elevation_m": 1221.887,
+          "max_elevation_m": 1593.69
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.25833155,
+            "roughness_m": 36.79635037,
+            "relief_m": 128.6426063
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.42714663,
+          "min_elevation_m": 1200.303,
+          "max_elevation_m": 1653.936
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 0.21039916,
+            "roughness_m": 37.8296454,
+            "relief_m": 113.64652169
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.76235117,
+          "min_elevation_m": 1230.052,
+          "max_elevation_m": 1560.478
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 0.20262982,
+            "roughness_m": 32.16261857,
+            "relief_m": 95.87908739
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.39485537,
+          "min_elevation_m": 1221.888,
+          "max_elevation_m": 1593.69
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 0.43679804,
+            "roughness_m": 42.23235142,
+            "relief_m": 147.5576314
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 2.14378399,
+          "min_elevation_m": 1221.299,
+          "max_elevation_m": 1654.079
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 0.30584935,
+            "roughness_m": 40.05509051,
+            "relief_m": 114.88290694
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 2.20229305,
+          "min_elevation_m": 1200.302,
+          "max_elevation_m": 1654.222
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 0.24777896,
+            "roughness_m": 39.1102445,
+            "relief_m": 121.27274477
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.56183983,
+          "min_elevation_m": 1221.888,
+          "max_elevation_m": 1654.222
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "kansas-control",
+      "name": "Kansas Plains Control",
+      "lat": 38.5,
+      "lon": -98.5,
+      "type": "comparison",
+      "country": "United States",
+      "description": "Agricultural plains comparison, selected for expected low regional relief.",
+      "interpretation": "A flat-terrain control. Expected to differ from a strongly cratered reference, while a flatter reference can legitimately match it.",
+      "exploration_use": "Check whether the ranking responds to regional relief rather than the familiarity of a location.",
+      "limitations": "Comparison status is an experimental expectation, not a measured failure label. Vegetation and cultivation are not represented in the terrain score.",
+      "expected_difference": "Low slope and relief relative to crater walls.",
+      "comparison_basis": "flat-terrain",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/kansas-control.tif",
+      "crop_sha256": "d282a89912484a9608584bbe27ccb53da3b17fe8d873519bb1e4eb030bf45ef4",
+      "preview": "data/previews/kansas-control.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",38.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-98.5,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.64650037,
+              38.38459804
+            ],
+            [
+              -98.62926506,
+              38.38461835
+            ],
+            [
+              -98.61202973,
+              38.38463612
+            ],
+            [
+              -98.5947944,
+              38.38465135
+            ],
+            [
+              -98.57755907,
+              38.38466404
+            ],
+            [
+              -98.56032372,
+              38.38467419
+            ],
+            [
+              -98.54308838,
+              38.38468181
+            ],
+            [
+              -98.52585303,
+              38.38468688
+            ],
+            [
+              -98.50861768,
+              38.38468942
+            ],
+            [
+              -98.49138232,
+              38.38468942
+            ],
+            [
+              -98.47414697,
+              38.38468688
+            ],
+            [
+              -98.45691162,
+              38.38468181
+            ],
+            [
+              -98.43967628,
+              38.38467419
+            ],
+            [
+              -98.42244093,
+              38.38466404
+            ],
+            [
+              -98.4052056,
+              38.38465135
+            ],
+            [
+              -98.38797027,
+              38.38463612
+            ],
+            [
+              -98.37073494,
+              38.38461835
+            ],
+            [
+              -98.35349963,
+              38.38459804
+            ],
+            [
+              -98.35347224,
+              38.39816405
+            ],
+            [
+              -98.35344482,
+              38.41173002
+            ],
+            [
+              -98.3534174,
+              38.42529596
+            ],
+            [
+              -98.35338996,
+              38.43886188
+            ],
+            [
+              -98.3533625,
+              38.45242775
+            ],
+            [
+              -98.35333502,
+              38.4659936
+            ],
+            [
+              -98.35330753,
+              38.47955942
+            ],
+            [
+              -98.35328003,
+              38.4931252
+            ],
+            [
+              -98.35325251,
+              38.50669096
+            ],
+            [
+              -98.35322497,
+              38.52025668
+            ],
+            [
+              -98.35319742,
+              38.53382237
+            ],
+            [
+              -98.35316985,
+              38.54738803
+            ],
+            [
+              -98.35314226,
+              38.56095365
+            ],
+            [
+              -98.35311466,
+              38.57451925
+            ],
+            [
+              -98.35308705,
+              38.58808481
+            ],
+            [
+              -98.35305942,
+              38.60165035
+            ],
+            [
+              -98.35303177,
+              38.61521585
+            ],
+            [
+              -98.37032212,
+              38.61523625
+            ],
+            [
+              -98.38761249,
+              38.61525411
+            ],
+            [
+              -98.40490286,
+              38.61526941
+            ],
+            [
+              -98.42219324,
+              38.61528216
+            ],
+            [
+              -98.43948363,
+              38.61529236
+            ],
+            [
+              -98.45677402,
+              38.61530002
+            ],
+            [
+              -98.47406441,
+              38.61530512
+            ],
+            [
+              -98.4913548,
+              38.61530767
+            ],
+            [
+              -98.5086452,
+              38.61530767
+            ],
+            [
+              -98.52593559,
+              38.61530512
+            ],
+            [
+              -98.54322598,
+              38.61530002
+            ],
+            [
+              -98.56051637,
+              38.61529236
+            ],
+            [
+              -98.57780676,
+              38.61528216
+            ],
+            [
+              -98.59509714,
+              38.61526941
+            ],
+            [
+              -98.61238751,
+              38.61525411
+            ],
+            [
+              -98.62967788,
+              38.61523625
+            ],
+            [
+              -98.64696823,
+              38.61521585
+            ],
+            [
+              -98.64694058,
+              38.60165035
+            ],
+            [
+              -98.64691295,
+              38.58808481
+            ],
+            [
+              -98.64688534,
+              38.57451925
+            ],
+            [
+              -98.64685774,
+              38.56095365
+            ],
+            [
+              -98.64683015,
+              38.54738803
+            ],
+            [
+              -98.64680258,
+              38.53382237
+            ],
+            [
+              -98.64677503,
+              38.52025668
+            ],
+            [
+              -98.64674749,
+              38.50669096
+            ],
+            [
+              -98.64671997,
+              38.4931252
+            ],
+            [
+              -98.64669247,
+              38.47955942
+            ],
+            [
+              -98.64666498,
+              38.4659936
+            ],
+            [
+              -98.6466375,
+              38.45242775
+            ],
+            [
+              -98.64661004,
+              38.43886188
+            ],
+            [
+              -98.6465826,
+              38.42529596
+            ],
+            [
+              -98.64655518,
+              38.41173002
+            ],
+            [
+              -98.64652776,
+              38.39816405
+            ],
+            [
+              -98.64650037,
+              38.38459804
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -98.64696823,
+        38.38459804,
+        -98.35303177,
+        38.61530767
+      ],
+      "features": {
+        "slope_deg": 0.21193679,
+        "roughness_m": 7.53347153,
+        "relief_m": 48.06569381
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 0.42440769,
+      "min_elevation_m": 519.953,
+      "max_elevation_m": 591.96,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.21390337,
+            "roughness_m": 5.95141008,
+            "relief_m": 36.3833396
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.37508148,
+          "min_elevation_m": 525.356,
+          "max_elevation_m": 581.023
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.20102294,
+            "roughness_m": 8.33504807,
+            "relief_m": 57.74610209
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.44067077,
+          "min_elevation_m": 513.597,
+          "max_elevation_m": 595.215
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 0.1611282,
+            "roughness_m": 7.21849258,
+            "relief_m": 48.0993483
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.29062804,
+          "min_elevation_m": 521.006,
+          "max_elevation_m": 590.692
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 0.20074216,
+            "roughness_m": 6.76456273,
+            "relief_m": 49.36484808
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.39217104,
+          "min_elevation_m": 516.534,
+          "max_elevation_m": 591.955
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 0.21973539,
+            "roughness_m": 8.5524481,
+            "relief_m": 49.55491125
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.47763072,
+          "min_elevation_m": 525.356,
+          "max_elevation_m": 595.215
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 0.22291335,
+            "roughness_m": 7.08076543,
+            "relief_m": 55.25306449
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.44028461,
+          "min_elevation_m": 519.953,
+          "max_elevation_m": 591.96
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 0.18679128,
+            "roughness_m": 6.52095256,
+            "relief_m": 38.3235926
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.36458163,
+          "min_elevation_m": 519.953,
+          "max_elevation_m": 584.607
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "himalaya-control",
+      "name": "Himalaya Relief Control",
+      "lat": 27.97,
+      "lon": 86.9,
+      "type": "comparison",
+      "country": "Nepal and China",
+      "description": "High mountain terrain selected to test sensitivity to steep regional relief.",
+      "interpretation": "A high-relief control, expected to differ from the Jezero floor setting. It can score closer to a steep lunar reference on selected descriptors.",
+      "exploration_use": "Check whether steep slopes and large relief change rankings as designed.",
+      "limitations": "Glaciers, snow and high mountains have distinct surface conditions. This is not a terrain-matched negative for every planetary reference.",
+      "expected_difference": "Strong relief and slopes relative to the Jezero floor setting.",
+      "comparison_basis": "high-relief",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/himalaya-control.tif",
+      "crop_sha256": "8fea82fa14e58aa8f5b476117aafe3595f9f3be3857215ec23e1e6efcecac9ca",
+      "preview": "data/previews/himalaya-control.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",27.97,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",86.9,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86.77004255,
+              27.85443398
+            ],
+            [
+              86.78533165,
+              27.85444757
+            ],
+            [
+              86.80062076,
+              27.85445946
+            ],
+            [
+              86.81590987,
+              27.85446965
+            ],
+            [
+              86.83119898,
+              27.85447814
+            ],
+            [
+              86.84648809,
+              27.85448493
+            ],
+            [
+              86.86177721,
+              27.85449003
+            ],
+            [
+              86.87706632,
+              27.85449343
+            ],
+            [
+              86.89235544,
+              27.85449513
+            ],
+            [
+              86.90764456,
+              27.85449513
+            ],
+            [
+              86.92293368,
+              27.85449343
+            ],
+            [
+              86.93822279,
+              27.85449003
+            ],
+            [
+              86.95351191,
+              27.85448493
+            ],
+            [
+              86.96880102,
+              27.85447814
+            ],
+            [
+              86.98409013,
+              27.85446965
+            ],
+            [
+              86.99937924,
+              27.85445946
+            ],
+            [
+              87.01466835,
+              27.85444757
+            ],
+            [
+              87.02995745,
+              27.85443398
+            ],
+            [
+              87.02997368,
+              27.86802285
+            ],
+            [
+              87.02998991,
+              27.88161169
+            ],
+            [
+              87.03000616,
+              27.8952005
+            ],
+            [
+              87.03002241,
+              27.90878929
+            ],
+            [
+              87.03003868,
+              27.92237805
+            ],
+            [
+              87.03005495,
+              27.93596678
+            ],
+            [
+              87.03007123,
+              27.94955549
+            ],
+            [
+              87.03008752,
+              27.96314417
+            ],
+            [
+              87.03010382,
+              27.97673282
+            ],
+            [
+              87.03012013,
+              27.99032145
+            ],
+            [
+              87.03013644,
+              28.00391005
+            ],
+            [
+              87.03015277,
+              28.01749862
+            ],
+            [
+              87.03016911,
+              28.03108717
+            ],
+            [
+              87.03018545,
+              28.04467568
+            ],
+            [
+              87.0302018,
+              28.05826418
+            ],
+            [
+              87.03021816,
+              28.07185264
+            ],
+            [
+              87.03023453,
+              28.08544108
+            ],
+            [
+              87.01491283,
+              28.08545473
+            ],
+            [
+              86.99959113,
+              28.08546667
+            ],
+            [
+              86.98426942,
+              28.08547691
+            ],
+            [
+              86.96894771,
+              28.08548545
+            ],
+            [
+              86.953626,
+              28.08549227
+            ],
+            [
+              86.93830429,
+              28.08549739
+            ],
+            [
+              86.92298257,
+              28.0855008
+            ],
+            [
+              86.90766086,
+              28.08550251
+            ],
+            [
+              86.89233914,
+              28.08550251
+            ],
+            [
+              86.87701743,
+              28.0855008
+            ],
+            [
+              86.86169571,
+              28.08549739
+            ],
+            [
+              86.846374,
+              28.08549227
+            ],
+            [
+              86.83105229,
+              28.08548545
+            ],
+            [
+              86.81573058,
+              28.08547691
+            ],
+            [
+              86.80040887,
+              28.08546667
+            ],
+            [
+              86.78508717,
+              28.08545473
+            ],
+            [
+              86.76976547,
+              28.08544108
+            ],
+            [
+              86.76978184,
+              28.07185264
+            ],
+            [
+              86.7697982,
+              28.05826418
+            ],
+            [
+              86.76981455,
+              28.04467568
+            ],
+            [
+              86.76983089,
+              28.03108717
+            ],
+            [
+              86.76984723,
+              28.01749862
+            ],
+            [
+              86.76986356,
+              28.00391005
+            ],
+            [
+              86.76987987,
+              27.99032145
+            ],
+            [
+              86.76989618,
+              27.97673282
+            ],
+            [
+              86.76991248,
+              27.96314417
+            ],
+            [
+              86.76992877,
+              27.94955549
+            ],
+            [
+              86.76994505,
+              27.93596678
+            ],
+            [
+              86.76996132,
+              27.92237805
+            ],
+            [
+              86.76997759,
+              27.90878929
+            ],
+            [
+              86.76999384,
+              27.8952005
+            ],
+            [
+              86.77001009,
+              27.88161169
+            ],
+            [
+              86.77002632,
+              27.86802285
+            ],
+            [
+              86.77004255,
+              27.85443398
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        86.76976547,
+        27.85443398,
+        87.03023453,
+        28.08550251
+      ],
+      "features": {
+        "slope_deg": 15.96958316,
+        "roughness_m": 564.72433963,
+        "relief_m": 2353.39427817
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 32.46023758,
+      "min_elevation_m": 3991.263,
+      "max_elevation_m": 8435.656,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 17.54912066,
+            "roughness_m": 601.43592437,
+            "relief_m": 2543.06656957
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 36.59515899,
+          "min_elevation_m": 4289.993,
+          "max_elevation_m": 8435.584
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 14.28157755,
+            "roughness_m": 551.50727404,
+            "relief_m": 2231.5832027
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 29.95934818,
+          "min_elevation_m": 3376.603,
+          "max_elevation_m": 8435.641
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 11.25560995,
+            "roughness_m": 533.91945192,
+            "relief_m": 2148.06211827
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 21.89042698,
+          "min_elevation_m": 4131.716,
+          "max_elevation_m": 8211.2
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 14.60465002,
+            "roughness_m": 588.08942151,
+            "relief_m": 2195.82686488
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 32.46415373,
+          "min_elevation_m": 4121.631,
+          "max_elevation_m": 8435.704
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 16.62372549,
+            "roughness_m": 533.64275692,
+            "relief_m": 2440.46329521
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 32.50048729,
+          "min_elevation_m": 3788.453,
+          "max_elevation_m": 8435.64
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 14.46976227,
+            "roughness_m": 558.57063445,
+            "relief_m": 2171.09669508
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 31.9445279,
+          "min_elevation_m": 4289.984,
+          "max_elevation_m": 8435.656
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 15.96122202,
+            "roughness_m": 566.13335367,
+            "relief_m": 2507.67342694
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 32.46023758,
+          "min_elevation_m": 3774.306,
+          "max_elevation_m": 8435.656
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    },
+    {
+      "id": "amazon-control",
+      "name": "Amazon Surface Control",
+      "lat": -3.2,
+      "lon": -60.2,
+      "type": "comparison",
+      "country": "Brazil",
+      "description": "Forested low-relief setting, included to expose surface-model and context limitations.",
+      "interpretation": "A surface-context control. NASADEM measures a radar-derived surface, so vegetation can affect its terrain representation.",
+      "exploration_use": "Demonstrate why terrain agreement requires a separate surface-context review.",
+      "limitations": "Forest canopy and water invalidate an exposed-ground interpretation. This control remains visible rather than passing a bare-ground eligibility gate.",
+      "expected_difference": "Forested surface context despite possible coarse-terrain similarity.",
+      "comparison_basis": "surface-context",
+      "window_km": 25.6,
+      "resolution_m": 800,
+      "source_ids": [
+        "nasadem"
+      ],
+      "crop_path": "data/crops/amazon-control.tif",
+      "crop_sha256": "003fa75caf4573a1c84f850d496041226c35e6c02ff5d82185c80889c12920dd",
+      "preview": "data/previews/amazon-control.png",
+      "metric_crs": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]]],CONVERSION[\"unknown\",METHOD[\"Azimuthal Equidistant\",ID[\"EPSG\",1125]],PARAMETER[\"Latitude of natural origin\",-3.2,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-60.2,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "metric_bounds_m": [
+        -12800,
+        -12800,
+        12800,
+        12800
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -60.3151758,
+              -3.31574897
+            ],
+            [
+              -60.30162571,
+              -3.31575042
+            ],
+            [
+              -60.28807561,
+              -3.31575169
+            ],
+            [
+              -60.27452552,
+              -3.31575279
+            ],
+            [
+              -60.26097542,
+              -3.3157537
+            ],
+            [
+              -60.24742533,
+              -3.31575442
+            ],
+            [
+              -60.23387524,
+              -3.31575497
+            ],
+            [
+              -60.22032514,
+              -3.31575533
+            ],
+            [
+              -60.20677505,
+              -3.31575552
+            ],
+            [
+              -60.19322495,
+              -3.31575552
+            ],
+            [
+              -60.17967486,
+              -3.31575533
+            ],
+            [
+              -60.16612476,
+              -3.31575497
+            ],
+            [
+              -60.15257467,
+              -3.31575442
+            ],
+            [
+              -60.13902458,
+              -3.3157537
+            ],
+            [
+              -60.12547448,
+              -3.31575279
+            ],
+            [
+              -60.11192439,
+              -3.31575169
+            ],
+            [
+              -60.09837429,
+              -3.31575042
+            ],
+            [
+              -60.0848242,
+              -3.31574897
+            ],
+            [
+              -60.08482575,
+              -3.30213069
+            ],
+            [
+              -60.0848273,
+              -3.28851241
+            ],
+            [
+              -60.08482885,
+              -3.27489413
+            ],
+            [
+              -60.08483039,
+              -3.26127584
+            ],
+            [
+              -60.08483193,
+              -3.24765755
+            ],
+            [
+              -60.08483346,
+              -3.23403926
+            ],
+            [
+              -60.08483499,
+              -3.22042096
+            ],
+            [
+              -60.08483652,
+              -3.20680266
+            ],
+            [
+              -60.08483804,
+              -3.19318435
+            ],
+            [
+              -60.08483955,
+              -3.17956604
+            ],
+            [
+              -60.08484106,
+              -3.16594773
+            ],
+            [
+              -60.08484257,
+              -3.15232942
+            ],
+            [
+              -60.08484407,
+              -3.1387111
+            ],
+            [
+              -60.08484557,
+              -3.12509277
+            ],
+            [
+              -60.08484707,
+              -3.11147445
+            ],
+            [
+              -60.08484856,
+              -3.09785612
+            ],
+            [
+              -60.08485004,
+              -3.08423778
+            ],
+            [
+              -60.0983971,
+              -3.08423921
+            ],
+            [
+              -60.11194415,
+              -3.08424045
+            ],
+            [
+              -60.1254912,
+              -3.08424151
+            ],
+            [
+              -60.13903826,
+              -3.0842424
+            ],
+            [
+              -60.15258531,
+              -3.08424311
+            ],
+            [
+              -60.16613237,
+              -3.08424364
+            ],
+            [
+              -60.17967942,
+              -3.084244
+            ],
+            [
+              -60.19322647,
+              -3.08424418
+            ],
+            [
+              -60.20677353,
+              -3.08424418
+            ],
+            [
+              -60.22032058,
+              -3.084244
+            ],
+            [
+              -60.23386763,
+              -3.08424364
+            ],
+            [
+              -60.24741469,
+              -3.08424311
+            ],
+            [
+              -60.26096174,
+              -3.0842424
+            ],
+            [
+              -60.2745088,
+              -3.08424151
+            ],
+            [
+              -60.28805585,
+              -3.08424045
+            ],
+            [
+              -60.3016029,
+              -3.08423921
+            ],
+            [
+              -60.31514996,
+              -3.08423778
+            ],
+            [
+              -60.31515144,
+              -3.09785612
+            ],
+            [
+              -60.31515293,
+              -3.11147445
+            ],
+            [
+              -60.31515443,
+              -3.12509277
+            ],
+            [
+              -60.31515593,
+              -3.1387111
+            ],
+            [
+              -60.31515743,
+              -3.15232942
+            ],
+            [
+              -60.31515894,
+              -3.16594773
+            ],
+            [
+              -60.31516045,
+              -3.17956604
+            ],
+            [
+              -60.31516196,
+              -3.19318435
+            ],
+            [
+              -60.31516348,
+              -3.20680266
+            ],
+            [
+              -60.31516501,
+              -3.22042096
+            ],
+            [
+              -60.31516654,
+              -3.23403926
+            ],
+            [
+              -60.31516807,
+              -3.24765755
+            ],
+            [
+              -60.31516961,
+              -3.26127584
+            ],
+            [
+              -60.31517115,
+              -3.27489413
+            ],
+            [
+              -60.3151727,
+              -3.28851241
+            ],
+            [
+              -60.31517425,
+              -3.30213069
+            ],
+            [
+              -60.3151758,
+              -3.31574897
+            ]
+          ]
+        ]
+      },
+      "bounds": [
+        -60.3151758,
+        -3.31575552,
+        -60.0848242,
+        -3.08423778
+      ],
+      "features": {
+        "slope_deg": 0.44715612,
+        "roughness_m": 20.46336759,
+        "relief_m": 63.49691314
+      },
+      "valid_fraction": 1.0,
+      "status": "valid",
+      "p90_slope_deg": 1.06420134,
+      "min_elevation_m": 10.0,
+      "max_elevation_m": 88.968,
+      "variants": [
+        {
+          "id": "window-small",
+          "window_km": 19.2,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.49472485,
+            "roughness_m": 17.28671483,
+            "relief_m": 65.58080483
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.03969198,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.941
+        },
+        {
+          "id": "window-large",
+          "window_km": 32.0,
+          "resolution_m": 800,
+          "features": {
+            "slope_deg": 0.36936651,
+            "roughness_m": 20.60084881,
+            "relief_m": 59.76051521
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.99336518,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.964
+        },
+        {
+          "id": "resolution-coarse",
+          "window_km": 25.6,
+          "resolution_m": 1600,
+          "features": {
+            "slope_deg": 0.26525059,
+            "roughness_m": 19.57255372,
+            "relief_m": 60.19405113
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.63410641,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 81.987
+        },
+        {
+          "id": "shift-east",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": 3200,
+          "features": {
+            "slope_deg": 0.42944733,
+            "roughness_m": 19.73777208,
+            "relief_m": 63.49609176
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.07240574,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.971
+        },
+        {
+          "id": "shift-west",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_x_m": -3200,
+          "features": {
+            "slope_deg": 0.45309253,
+            "roughness_m": 19.51202608,
+            "relief_m": 63.35997066
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.07227875,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.967
+        },
+        {
+          "id": "shift-north",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": 3200,
+          "features": {
+            "slope_deg": 0.43144081,
+            "roughness_m": 21.18141361,
+            "relief_m": 63.51901777
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 1.06420134,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.968
+        },
+        {
+          "id": "shift-south",
+          "window_km": 25.6,
+          "resolution_m": 800,
+          "shift_y_m": -3200,
+          "features": {
+            "slope_deg": 0.40722376,
+            "roughness_m": 16.9599929,
+            "relief_m": 61.32050775
+          },
+          "valid_fraction": 1.0,
+          "status": "valid",
+          "p90_slope_deg": 0.94823186,
+          "min_elevation_m": 10.0,
+          "max_elevation_m": 88.946
+        }
+      ],
+      "quality": "Complete analysis grid; nominal source sampling and interpolation limitations are documented."
+    }
+  ]
+}

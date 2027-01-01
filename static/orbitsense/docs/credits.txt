@@ -1,0 +1,83 @@
+OrbitSense resource credits
+
+NASA observations
+
+NASADEM Merged DEM Global 1 arc second V001
+NASA Jet Propulsion Laboratory, 2020. NASA Land Processes Distributed Active Archive Center.
+https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001
+Access route used for local processing
+https://planetarycomputer.microsoft.com/dataset/nasadem
+
+LOLA lunar south-polar elevation products
+NASA Goddard Space Flight Center Planetary Geodesy Data Archive.
+Barker et al., 2023, A New View of the Lunar South Pole from the Lunar Orbiter Laser Altimeter, The Planetary Science Journal 4, 183.
+https://pgda.gsfc.nasa.gov/products/90
+https://doi.org/10.3847/PSJ/acf3e1
+
+Mars MGS MOLA DEM 463m
+NASA Mars Global Surveyor Mars Orbiter Laser Altimeter observations. Product distributed by the USGS Astrogeology Science Center.
+https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m
+Public raster access route
+https://asc-mars.s3.us-west-2.amazonaws.com/basemaps/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif
+
+NASA Planetary Analog Explorer
+Contextual evidence about documented terrestrial analog research. Each example supports the property described in its source.
+https://science.nasa.gov/solar-system/analog-explorer/
+
+Other resources and software
+
+Microsoft Planetary Computer
+Public catalogue and access route for NASADEM. Its dataset identifiers and asset records support reproducible acquisition.
+https://planetarycomputer.microsoft.com/
+
+OpenStreetMap
+Earth basemap data copyright OpenStreetMap contributors. The website displays the attribution on its map. OpenStreetMap data are available under the Open Database License.
+https://www.openstreetmap.org/copyright
+
+Leaflet 1.9.4
+Interactive web mapping library. Its BSD 2-Clause license is retained in dist/vendor/leaflet-LICENSE.txt.
+https://leafletjs.com/
+https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE
+
+Python
+Local acquisition, preprocessing, evaluation, tests, and static packaging.
+https://www.python.org/
+
+NumPy
+Numerical arrays and terrain calculations.
+https://numpy.org/
+
+Rasterio and GDAL
+Georeferenced raster reading, reprojection, resampling, and crop preservation.
+https://rasterio.readthedocs.io/
+https://gdal.org/
+
+pyproj and PROJ
+Coordinate transformations with a separate body model for Earth, the Moon, and Mars.
+https://pyproj4.github.io/pyproj/
+https://proj.org/
+
+Requests
+HTTP access to public source metadata and elevation data.
+https://requests.readthedocs.io/
+
+Pillow
+Saved terrain previews and application demonstration preparation.
+https://python-pillow.org/
+
+FFmpeg
+Encoding the short screen demonstration from actual application captures.
+https://ffmpeg.org/
+
+Microsoft Azure Static Web Apps
+Optional deployment configuration and instructions supplied with the source project.
+https://learn.microsoft.com/azure/static-web-apps/
+
+Source records
+
+The data/sources.json manifest and saved feature records provide the product filenames, acquisition information, exact reference footprints, processing parameters, and checksums for the observations used in this release. Original source data retain their source-specific terms and credits.
+
+Flask and Jinja
+Role: portfolio route, HTML rendering, and static asset delivery.
+https://flask.palletsprojects.com/
+https://jinja.palletsprojects.com/
